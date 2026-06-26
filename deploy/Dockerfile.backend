@@ -1,0 +1,23 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PORT=8080 \
+    DAMA_DATA_DIR=/app/databases
+
+WORKDIR /app
+
+# Install dependencies
+COPY backend_api/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+# Copy backend code
+COPY backend_api/ /app/
+
+# Copy consolidated databases
+COPY databases/ /app/databases/
+
+EXPOSE 8080
+
+# Run using the modular main.py
+CMD ["sh", "-c", "python main.py"]

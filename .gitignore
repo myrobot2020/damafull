@@ -1,0 +1,15 @@
+.env
+.env.local
+.idea/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.output/
+databases/dama_users.sqlite
+databases/pipeline.sqlite3
+/frontend_app/node_modules/
+/frontend_app/dist/
+/frontend_app/.output/
+/backend_api/__pycache__/
+/ingestion_pipeline/__pycache__/

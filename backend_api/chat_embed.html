@@ -1,0 +1,2778 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-store, max-age=0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <title>Dama — AN1 &amp; AN2</title>
+    <!-- __FIREBASE_HEAD_INJECT__ -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" crossorigin="anonymous"></script>
+    <style>
+      :root {
+        --bg: #0b0f19;
+        --panel: #0f1626;
+        --panel2: #0c1220;
+        --text: #e9eefc;
+        --muted: #a7b3d6;
+        --border: rgba(255,255,255,.10);
+        --border2: rgba(255,255,255,.07);
+        --accent: #ffcc33;
+        --accent2: #7c5cff;
+        --good: #41d17a;
+        --bad: #ff5c7a;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        color: var(--text);
+        background: radial-gradient(1200px 700px at 20% 0%, #1c2a50 0%, var(--bg) 58%) fixed;
+      }
+      .topbar {
+        height: 54px;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(0,0,0,.22);
+        backdrop-filter: blur(6px);
+      }
+      .brand { display:flex; flex-direction: column; gap: 2px; }
+      .brand .name { font-size: 13px; letter-spacing: .2px; }
+      .brand .sub { font-size: 11px; color: var(--muted); }
+      .rightmeta { display:flex; gap:10px; align-items:center; color: var(--muted); font-size: 12px; flex-wrap: wrap; justify-content: flex-end; }
+      /* Link pairs (reference panel); violet so it is not confused with sutta chain labels in data */
+      .reading .chainFlow {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-top: 6px;
+      }
+      .reading .chainNode {
+        border: 1px solid rgba(124, 92, 255, 0.32);
+        border-left: 3px solid rgba(129, 140, 248, 0.75);
+        border-radius: 8px;
+        padding: 7px 10px;
+        background: rgba(12, 18, 32, 0.92);
+        font-size: 12px;
+        line-height: 1.38;
+        color: #dbe6ff;
+      }
+      .reading .chainFlowSep {
+        align-self: center;
+        padding: 3px 0;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        color: #a5b4fc;
+        text-shadow: none;
+      }
+      .layout {
+        height: calc(100% - 54px);
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+        min-height: 0;
+      }
+      .convCol {
+        flex: 2 1 0;
+        min-width: 140px;
+        max-width: 28%;
+        min-height: 0;
+        transition: flex-basis 0.22s ease, min-width 0.22s ease, max-width 0.22s ease;
+      }
+      .convCol.collapsed {
+        flex: 0 0 42px;
+        min-width: 42px;
+        max-width: 42px;
+      }
+      .convCol.collapsed .convBody { display: none !important; }
+      .convCol.collapsed .convTitle { display: none; }
+      .convCol.collapsed .hdr { justify-content: center; padding-left: 4px; padding-right: 4px; }
+      .chatCol {
+        flex: 5 1 0;
+        min-width: 200px;
+        min-height: 0;
+      }
+      .readGrip {
+        flex: 0 0 12px;
+        width: 12px;
+        margin: 0 -4px;
+        cursor: col-resize;
+        align-self: stretch;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        z-index: 3;
+        user-select: none;
+      }
+      .readGrip::before {
+        content: '';
+        width: 4px;
+        border-radius: 3px;
+        background: rgba(255,255,255,.12);
+        margin: 16px 0;
+        align-self: stretch;
+      }
+      .readGrip:hover::before { background: rgba(124,92,255,.45); }
+      .readingCol {
+        flex: 3 1 0;
+        min-width: 220px;
+        max-width: 55vw;
+        min-height: 0;
+      }
+      .layout.resizing { cursor: col-resize; }
+      .layout.resizing * { cursor: col-resize !important; user-select: none !important; }
+      .pane { border: 1px solid var(--border); border-radius: 14px; background: rgba(15,22,38,.78); backdrop-filter: blur(6px); overflow: hidden; display:flex; flex-direction: column; min-height: 0; }
+      .pane .hdr { padding: 8px 10px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border2); display:flex; align-items:center; justify-content: space-between; gap: 10px;}
+      .pane .body { padding: 8px 10px; min-height: 0; overflow: auto; }
+      .searchRow { display:flex; gap: 8px; align-items:center; }
+      input[type="text"], textarea {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(0,0,0,.22);
+        color: var(--text);
+        padding: 8px 10px;
+        outline: none;
+      }
+      button {
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,.06);
+        color: var(--text);
+        padding: 8px 10px;
+        cursor: pointer;
+      }
+      button.primary { background: linear-gradient(180deg, rgba(124,92,255,.9), rgba(124,92,255,.6)); border-color: rgba(124,92,255,.7); }
+      button.warn { background: linear-gradient(180deg, rgba(255,204,51,.40), rgba(255,204,51,.18)); border-color: rgba(255,204,51,.35); }
+      button:disabled { opacity: .55; cursor: not-allowed; }
+      .list { display:flex; flex-direction: column; gap: 8px; }
+      .card {
+        border: 1px solid var(--border2);
+        background: rgba(0,0,0,.16);
+        border-radius: 12px;
+        padding: 10px 10px;
+        cursor: pointer;
+      }
+      .card:hover { border-color: rgba(255,255,255,.18); }
+      .card .row1 { display:flex; justify-content: space-between; gap: 10px; align-items:center; }
+      .sid { font-size: 12px; color: var(--text); font-weight: 700; }
+      .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--border2); padding: 3px 8px; border-radius: 999px; }
+      .title { margin-top: 6px; font-size: 12px; color: #dbe6ff; line-height: 1.25; }
+      .sectionTitle { font-size: 12px; color: var(--muted); margin: 10px 0 6px; }
+      .reading h2 { margin: 0; font-size: 12px; color: var(--muted); letter-spacing: .6px; }
+      .reading .suttaHdrRow { margin-top: 0; margin-bottom: 6px; }
+      .reading .txt { margin-top: 8px; white-space: pre-wrap; word-break: break-word; color: #dbe6ff; font-size: 13px; line-height: 1.42; }
+      .reading .txt .refMark {
+        position: relative;
+        z-index: 1;
+      }
+      .reading #suttaText.txt.prose {
+        margin-top: 8px;
+        white-space: normal;
+        max-width: 70ch;
+        font-size: 15px;
+        line-height: 1.7;
+        color: #dbe6ff;
+      }
+      .reading #suttaText.txt.prose .refPara { margin: 0 0 1em; }
+      .reading #suttaText.txt.prose .refPara:last-child { margin-bottom: 0; }
+      .reading #suttaText .refMark,
+      .reading #commText .refMark {
+        background: rgba(255, 204, 51, 0.38);
+        color: inherit;
+        padding: 0 2px;
+        border-radius: 4px;
+        box-shadow: 0 0 0 1px rgba(255, 204, 51, 0.22) inset;
+      }
+      .reading #suttaText .refMark.flash,
+      .reading #commText .refMark.flash {
+        animation: refFlash 1.35s ease-out 0s 1;
+      }
+      @keyframes refFlash {
+        0%   { background: rgba(255, 204, 51, 0.80); box-shadow: 0 0 0 1px rgba(255, 204, 51, 0.55) inset; }
+        55%  { background: rgba(255, 204, 51, 0.52); box-shadow: 0 0 0 1px rgba(255, 204, 51, 0.30) inset; }
+        100% { background: rgba(255, 204, 51, 0.20); box-shadow: 0 0 0 1px rgba(255, 204, 51, 0.15) inset; }
+      }
+      .reading .split { height: 1px; background: var(--border2); margin: 12px 0; }
+      .reading #panelSutta,
+      .reading #panelLinks {
+        position: relative;
+        z-index: 0;
+      }
+      .reading .refModeRow {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        margin: -8px -10px 10px;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--border2);
+        background: linear-gradient(180deg, rgba(15,22,38,.98), rgba(15,22,38,.88));
+        backdrop-filter: blur(8px);
+      }
+      .reading #panelLinks {
+        z-index: 2;
+      }
+      .reading #panelLinks h2,
+      .reading #chainSummary,
+      .reading #chainVisual,
+      .reading #refLinksList {
+        position: relative;
+        z-index: 2;
+      }
+      .reading .pastConv {
+        margin-top: 8px;
+        max-height: 260px;
+        overflow-y: auto;
+        border: 1px solid var(--border2);
+        border-radius: 12px;
+        background: rgba(0,0,0,.14);
+        padding: 6px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .reading details.pastTurn {
+        border: 1px solid var(--border2);
+        border-radius: 10px;
+        background: rgba(0,0,0,.18);
+        overflow: hidden;
+      }
+      .reading details.pastTurn > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 8px 10px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        line-height: 1.35;
+        color: #dbe6ff;
+        user-select: none;
+      }
+      .reading details.pastTurn > summary::-webkit-details-marker { display: none; }
+      .reading details.pastTurn > summary::before {
+        content: '▸';
+        flex: 0 0 auto;
+        color: var(--muted);
+        margin-right: 6px;
+        font-size: 10px;
+        margin-top: 2px;
+      }
+      .reading details.pastTurn[open] > summary::before { content: '▾'; }
+      .reading .pastSumMain { flex: 1; min-width: 0; word-break: break-word; }
+      .reading .pastSumMeta { flex: 0 0 auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
+      .reading details.pastTurn .pastBody {
+        padding: 0 10px 10px 28px;
+        border-top: 1px solid var(--border2);
+        background: rgba(0,0,0,.12);
+      }
+      .reading details.scBlock {
+        margin-top: 10px;
+        border: 1px solid var(--border2);
+        border-radius: 12px;
+        background: rgba(0,0,0,.14);
+        overflow: hidden;
+      }
+      .reading details.scBlock > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 8px 10px;
+        font-size: 12px;
+        color: var(--muted);
+        user-select: none;
+      }
+      .reading details.scBlock > summary::-webkit-details-marker { display: none; }
+      .reading details.scBlock > summary::before { content: '▸'; margin-right: 6px; color: #a5b4fc; }
+      .reading details.scBlock[open] > summary::before { content: '▾'; }
+      .reading .scBody {
+        padding: 8px 10px;
+        border-top: 1px solid var(--border2);
+        color: #dbe6ff;
+        font-size: 12px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: rgba(0,0,0,.12);
+      }
+      .reading .pastQ { color: #dbe6ff; white-space: pre-wrap; word-break: break-word; margin-top: 8px; font-size: 12px; line-height: 1.4; }
+      .reading .pastA { color: #dbe6ff; white-space: pre-wrap; word-break: break-word; margin-top: 8px; font-size: 12px; line-height: 1.4; opacity: .96; }
+      .muted { color: var(--muted); font-size: 12px; }
+      .chatArea { display:flex; flex-direction: column; gap: 8px; min-height: 0; }
+      .chatLog { flex: 1; min-height: 0; overflow: auto; padding-bottom: 2px; }
+      textarea { resize: none; min-height: 44px; max-height: 180px; line-height: 1.35; overflow-y: auto; }
+      .chatLog { display:flex; flex-direction: column; gap: 10px; }
+      .msg { display:flex; }
+      .bubble {
+        max-width: 92%;
+        border-radius: 14px;
+        border: 1px solid var(--border2);
+        padding: 10px 10px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.42;
+        background: rgba(0,0,0,.14);
+      }
+      .msg.user { justify-content: flex-end; }
+      .msg.user .bubble { background: rgba(124,92,255,.18); border-color: rgba(124,92,255,.35); }
+      .msg.asst { justify-content: flex-start; }
+      .msg.asst .bubble { background: rgba(0,0,0,.14); white-space: normal; }
+      .msg.asst .bubble small.cite { font-size: 0.76em; color: var(--muted); font-weight: 500; }
+      a.cite.cite-open,
+      button.cite.cite-open {
+        display: inline-block;
+        font: inherit;
+        font-size: 0.92em;
+        color: #c4b5ff;
+        background: transparent;
+        border: none;
+        padding: 0 1px;
+        margin: 0;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        vertical-align: baseline;
+        border-radius: 4px;
+      }
+      .md a.cite.cite-open { color: #c4b5ff; }
+      a.cite.cite-open:hover,
+      button.cite.cite-open:hover { color: #ffe08a; background: rgba(255,224,138,.08); }
+      .bubble.bubbleErr { border-color: rgba(255,92,122,.45); background: rgba(255,92,122,.08); }
+      .md { font-size: 13px; line-height: 1.5; }
+      .md > *:first-child { margin-top: 0; }
+      .md > *:last-child { margin-bottom: 0; }
+      .md p { margin: 0.55em 0; }
+      .md h1, .md h2, .md h3, .md h4 { margin: 0.75em 0 0.35em; font-weight: 600; color: #e9eefc; }
+      .md h1 { font-size: 1.15em; } .md h2 { font-size: 1.08em; } .md h3 { font-size: 1.02em; }
+      .md ol { margin: 0.45em 0; padding-left: 1.35em; }
+      .md ol > li { margin: 0.2em 0; }
+      .md ul {
+        list-style: none;
+        margin: 0.45em 0;
+        padding-left: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .md ul > li {
+        margin: 0;
+        list-style: none;
+        border: 1px solid rgba(212,175,55,.28);
+        border-radius: 8px;
+        padding: 6px 10px;
+        background: linear-gradient(165deg, rgba(212,175,55,.06), rgba(90,120,200,.04));
+        color: #e8e4dc;
+      }
+      .md ul > li:not(:first-child)::before {
+        content: '↓';
+        display: block;
+        text-align: center;
+        padding: 5px 0 7px;
+        margin: -2px 0 2px;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+        color: #d4af37;
+        text-shadow: 0 0 10px rgba(212,175,55,.28);
+      }
+      .md blockquote { margin: 0.5em 0; padding-left: 0.85em; border-left: 3px solid rgba(124,92,255,.45); color: #c9d4f0; }
+      .md a { color: #b8a8ff; }
+      .md table { border-collapse: collapse; width: 100%; margin: 0.6em 0; font-size: 12px; }
+      .md th, .md td { border: 1px solid var(--border2); padding: 6px 8px; text-align: left; }
+      .md th { background: rgba(0,0,0,.2); }
+      .preWrap { position: relative; margin: 0.55em 0; }
+      .preWrap pre {
+        margin: 0;
+        padding: 10px 10px 10px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border2);
+        background: rgba(0,0,0,.35);
+        overflow-x: auto;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .codeCopy {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        z-index: 1;
+        padding: 4px 8px;
+        font-size: 11px;
+        border-radius: 8px;
+        border: 1px solid var(--border2);
+        background: rgba(0,0,0,.45);
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .codeCopy:hover { color: var(--text); border-color: rgba(255,255,255,.2); }
+      .md-fallback { white-space: pre-wrap; }
+      .quote {
+        border: 1px solid var(--border2);
+        background: rgba(0,0,0,.12);
+        border-radius: 12px;
+        padding: 10px;
+      }
+      .quote .meta { display:flex; gap:10px; flex-wrap: wrap; align-items:center; color: var(--muted); font-size: 11px; margin-bottom: 6px; }
+      .quote .meta b { color: var(--text); font-weight: 700; }
+      .quote pre { margin: 0; white-space: pre-wrap; word-break: break-word; color: #dbe6ff; font-size: 12.5px; line-height: 1.35; }
+      .copy { margin-left: auto; padding: 5px 9px; border-radius: 10px; border: 1px solid var(--border2); background: rgba(255,255,255,.04); cursor: pointer; color: var(--muted); }
+      .small { font-size: 11px; }
+      .row { display:flex; gap: 8px; align-items:center; flex-wrap: wrap; }
+      .spacer { flex: 1; }
+      .toggle { display:flex; align-items:center; gap: 8px; }
+      .kInput { width: 76px; }
+      .kInput { height: 30px; padding: 6px 8px; border-radius: 10px; }
+      .tightBtn { height: 30px; padding: 6px 10px; border-radius: 10px; }
+      .audioCtlRow { display:flex; align-items:center; gap: 8px; flex-wrap: wrap; }
+      .audioCtlRow input[type="range"] { accent-color: rgba(124,92,255,.95); }
+      .audioSeek { width: min(280px, 38vw); }
+      .audioVol { width: 110px; }
+      .audioTime { min-width: 96px; text-align: right; font-variant-numeric: tabular-nums; }
+      .audioCtlRow input:disabled { opacity: .55; }
+      .audioSeekWrap { display: none; align-items: center; gap: 8px; }
+      .hdrLabel { font-size: 12px; color: var(--muted); }
+      .msgFooter { margin-top: 6px; display:flex; align-items:center; gap: 8px; color: var(--muted); font-size: 11px; }
+      .thumb { padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border2); background: rgba(255,255,255,.04); cursor: pointer; color: var(--muted); }
+      .thumb.active { border-color: rgba(255,204,51,.45); color: #ffe08a; background: rgba(255,204,51,.10); }
+      .composer { display:flex; gap: 8px; align-items: flex-end; }
+      .composer textarea { flex: 1; }
+      .composer .right { display:flex; gap: 8px; align-items:center; }
+      .composer .right label { display:flex; align-items:center; gap: 6px; }
+      .pane.chatCol .body { display:flex; flex-direction: column; min-height: 0; }
+      .convCol .body.convBody { display: flex; flex-direction: column; min-height: 0; gap: 8px; padding-top: 6px; }
+      .convList {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-right: 4px;
+      }
+      .convItem {
+        text-align: left;
+        padding: 6px 8px;
+        border-radius: 10px;
+        border: 1px solid var(--border2);
+        background: rgba(0,0,0,.14);
+        color: var(--text);
+        font-size: 11px;
+        line-height: 1.3;
+        cursor: pointer;
+      }
+      .convItem:hover { border-color: rgba(255,255,255,.18); }
+      .convItem.active { border-color: rgba(124,92,255,.55); background: rgba(124,92,255,.14); }
+      .convItem .t { font-weight: 600; color: #dbe6ff; }
+      .convItem .d { color: var(--muted); font-size: 10px; margin-top: 2px; }
+      .profileBackdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(0,0,0,.55);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .profileBackdrop.open { display: flex; }
+      .profileBox {
+        width: min(360px, calc(100vw - 32px));
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(15,22,38,.96);
+        padding: 16px;
+        box-shadow: 0 12px 48px rgba(0,0,0,.45);
+      }
+      .profileBox h3 { margin: 0 0 8px; font-size: 14px; color: var(--text); font-weight: 650; }
+      .profileBox label { display: block; margin-bottom: 4px; }
+      @media (max-width: 900px) {
+        .layout { flex-direction: column; }
+        .convCol { flex: 0 0 auto; width: 100%; max-width: none; max-height: 200px; }
+        .convCol.collapsed { max-height: 48px; }
+        .readGrip { display: none; }
+        .readingCol { width: 100% !important; max-width: none; flex: 1 1 auto; min-height: 220px; }
+        .chatCol { flex: 1 1 auto; min-height: 240px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="brand">
+        <div class="name" id="brandName">Dama</div>
+        <div class="sub">
+          <span>Index: <span id="idxStatus">unknown</span></span>
+        </div>
+      </div>
+      <div class="rightmeta">
+        <span id="profileGreet" class="small" style="color:#dbe6ff;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+        <select id="uiLang" class="tightBtn" title="UI language" style="min-width:84px;">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button type="button" id="profileBtn" class="tightBtn">Profile</button>
+        <span id="rebuildBooks" class="muted small" style="display:inline-flex;align-items:center;gap:8px;">
+          <span class="muted small">Rebuild:</span>
+          <label class="muted small" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none;">
+            <input type="checkbox" id="rebuildAn1" />
+            <span>AN1</span>
+          </label>
+          <label class="muted small" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none;">
+            <input type="checkbox" id="rebuildAn2" checked />
+            <span>AN2</span>
+          </label>
+          <label class="muted small" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none;">
+            <input type="checkbox" id="rebuildAn3" checked />
+            <span>AN3</span>
+          </label>
+        </span>
+        <button type="button" id="rebuild" class="warn tightBtn">Rebuild</button>
+      </div>
+    </div>
+
+    <div class="layout" id="mainLayout">
+      <div class="pane convCol" id="convCol">
+        <div class="hdr">
+          <span class="convTitle">Past chats</span>
+          <button type="button" id="convToggleBtn" class="tightBtn" title="Collapse past chats">«</button>
+        </div>
+        <div class="body convBody">
+          <div class="row" style="flex-shrink:0;align-items:center;">
+            <button type="button" id="newConvBtn" class="tightBtn">New chat</button>
+            <span class="muted small" id="convPanelHint" style="margin-left:6px;">Pick a thread</span>
+          </div>
+          <div id="convList" class="convList"></div>
+        </div>
+      </div>
+
+      <div class="pane chatCol">
+        <div class="hdr">
+          <div class="hdrLabel">Chat</div>
+          <div class="muted small" style="display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;max-width:min(320px,52vw);line-height:1.35;">
+            <button type="button" id="shareConvBtn" class="tightBtn" title="Copy a link to this conversation">Share</button>
+            <span id="enterHint" title="Enter to send · Shift+Enter for newline">Enter=send · Shift+Enter=newline</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="chatArea">
+            <div id="chatLog" class="chatLog"></div>
+            <div class="composer">
+              <textarea id="q" placeholder="Ask across AN1 and AN2…" rows="1"></textarea>
+              <div class="right">
+                <button type="button" id="stopAsk" class="tightBtn" style="display:none;">Stop</button>
+                <button type="button" id="regenBtn" class="tightBtn" disabled
+                  title="Re-sends your last question to the model without adding a new user message, so you can get an alternative answer in this thread.">↻</button>
+                <button type="button" id="ask" class="primary tightBtn" onclick="window.__damaAsk&amp;&amp;window.__damaAsk();">Send</button>
+              </div>
+            </div>
+            <div id="chatStatus" class="muted small"></div>
+            <div id="quotes"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="readGrip" id="readGrip" role="separator" aria-orientation="vertical" title="Drag to resize Reference panel"></div>
+
+      <div class="pane reading readingCol" id="readingCol">
+        <div class="hdr">
+          <div>Reference</div>
+          <div class="muted" id="readingMeta"></div>
+        </div>
+        <div class="body">
+          <div id="readingEmpty" class="muted">Click an (AN …) or (cAN …) citation in chat to open sutta and commentary here. When a sutta has link metadata, use Sutta / Links above.</div>
+          <div id="readingBody" style="display:none;">
+            <div id="refModeRow" class="row refModeRow" style="display:none;margin-bottom:10px;gap:6px;align-items:center;">
+              <span class="muted small">Reference</span>
+              <button type="button" id="refModeSutta" class="tightBtn primary">Sutta</button>
+              <button type="button" id="refModeLinks" class="tightBtn">Links</button>
+            </div>
+            <div id="panelSutta">
+              <h2 class="suttaHdrRow" style="margin:0;">SUTTA</h2>
+              <div id="suttaText" class="txt"></div>
+              <div class="split"></div>
+              <div class="row audioCtlRow" style="align-items:center;gap:8px;">
+                <h2 style="margin:0;">TEACHER COMMENTARY</h2>
+                <div class="spacer"></div>
+                <button type="button" id="commAudioPlay" class="tightBtn" title="Play mapped teacher audio for this commentary (requires aud/audio_map.json).">🔊</button>
+                <button type="button" id="commAudioPause" class="tightBtn" title="Pause audio" style="display:none;">⏸</button>
+                <button type="button" id="commAudioStop" class="tightBtn" title="Stop audio" style="display:none;">⏹</button>
+                <span id="commAudioSeekWrap" class="audioSeekWrap">
+                  <input id="commAudioSeek" class="audioSeek" type="range" min="0" max="100" step="0.05" value="0" disabled title="Seek within mapped audio segment" />
+                  <span id="commAudioTime" class="muted small audioTime" title="Playback time">--:-- / --:--</span>
+                </span>
+                <input id="commAudioVol" class="audioVol" type="range" min="0" max="1" step="0.01" value="0.70" title="Volume" />
+              </div>
+              <div id="commAudioStatus" class="muted small" style="margin-top:6px;"></div>
+              <div id="commText" class="txt"></div>
+            </div>
+            <div id="panelLinks" style="display:none;">
+              <h2>LINKS</h2>
+              <div id="chainSummary" class="muted small" style="margin-bottom:8px;"></div>
+              <div id="chainVisual" class="txt"></div>
+              <div class="split"></div>
+              <div id="refLinksList" class="txt"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ollamaBackdrop" class="profileBackdrop" role="dialog" aria-modal="true" aria-labelledby="ollamaTitle">
+      <div class="profileBox" style="width:min(420px, calc(100vw - 32px));">
+        <h3 id="ollamaTitle">Ollama not running</h3>
+        <p id="ollamaMsg" class="muted small" style="margin:0 0 12px;">
+          This app is set to use Ollama for LLM answers, but it can't reach http://localhost:11434.
+        </p>
+        <div class="row" style="gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+          <button type="button" id="ollamaRetry" class="tightBtn">Retry</button>
+          <button type="button" id="ollamaNoLlm" class="tightBtn">Continue without Ollama</button>
+          <button type="button" id="ollamaClose" class="primary tightBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="profileBackdrop" class="profileBackdrop" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="profileBox">
+        <h3 id="profileTitle">Profile</h3>
+        <p id="profileHint" class="muted small" style="margin:0 0 12px;">Display name is saved on the server when you use account login (DIY or Firebase).</p>
+        <label class="muted small" for="profileNameInput">Display name</label>
+        <input type="text" id="profileNameInput" maxlength="128" placeholder="How we greet you" autocomplete="nickname" />
+        <div class="sectionTitle" style="margin-top:12px;">Recent activity</div>
+        <div id="profileActivity" class="muted small" style="max-height:140px;overflow-y:auto;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px;"></div>
+        <div class="row" style="margin-top:14px; justify-content:flex-end; gap:8px;">
+          <button type="button" id="profileSignOut" class="tightBtn">Sign out</button>
+          <button type="button" id="profileSave" class="primary tightBtn">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/ui_linkify.js"></script>
+    <script>
+      // #region agent log
+      function __agentDbg(hypothesisId, location, message, data) {
+        try {
+          fetch('http://127.0.0.1:7685/ingest/6975c974-9b9d-4128-9761-b8675de3184c', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '721082' },
+            body: JSON.stringify({
+              sessionId: '721082',
+              runId: 'pre-fix',
+              hypothesisId: hypothesisId,
+              location: location,
+              message: message,
+              data: data || {},
+              timestamp: Date.now(),
+            }),
+          }).catch(() => {});
+        } catch (e) {}
+      }
+      // #endregion agent log
+
+      const idxStatusEl = document.getElementById('idxStatus');
+      const rebuildBtn = document.getElementById('rebuild');
+      const uiLangEl = document.getElementById('uiLang');
+      const askBtn = document.getElementById('ask');
+      const qEl = document.getElementById('q');
+      const chatStatusEl = document.getElementById('chatStatus');
+      const quotesEl = document.getElementById('quotes');
+      const chatLogEl = document.getElementById('chatLog');
+      const stopAskBtn = document.getElementById('stopAsk');
+      const regenBtn = document.getElementById('regenBtn');
+      const shareConvBtn = document.getElementById('shareConvBtn');
+      const enterHintEl = document.getElementById('enterHint');
+
+      const readingEmptyEl = document.getElementById('readingEmpty');
+      const readingBodyEl = document.getElementById('readingBody');
+      const readingMetaEl = document.getElementById('readingMeta');
+      const suttaTextEl = document.getElementById('suttaText');
+      const commTextEl = document.getElementById('commText');
+      const commAudioPlayBtn = document.getElementById('commAudioPlay');
+      const commAudioPauseBtn = document.getElementById('commAudioPause');
+      const commAudioStopBtn = document.getElementById('commAudioStop');
+      const commAudioStatusEl = document.getElementById('commAudioStatus');
+      const commAudioSeekWrapEl = document.getElementById('commAudioSeekWrap');
+      const commAudioSeekEl = document.getElementById('commAudioSeek');
+      const commAudioVolEl = document.getElementById('commAudioVol');
+      const commAudioTimeEl = document.getElementById('commAudioTime');
+      const convListEl = document.getElementById('convList');
+      const newConvBtn = document.getElementById('newConvBtn');
+      const convPanelHint = document.getElementById('convPanelHint');
+      const convCol = document.getElementById('convCol');
+      const convToggleBtn = document.getElementById('convToggleBtn');
+      const mainLayout = document.getElementById('mainLayout');
+      const readGrip = document.getElementById('readGrip');
+      const readingCol = document.getElementById('readingCol');
+
+      const UI_TEXT = {
+        en: {
+          brand: 'Dama — local (AN1+AN2+AN3)',
+          chat: 'Chat',
+          profile: 'Profile',
+          share: 'Share',
+          shareCopied: 'Conversation link copied.',
+          shareNoConversation: 'Create or open a chat first.',
+          placeholder: 'Ask across AN1 and AN2…',
+          enterHint: 'Enter=send · Shift+Enter=newline',
+          newChat: 'New chat',
+          pastChats: 'Past chats',
+          noSaved: 'No saved chats yet.',
+          noThread: 'Pick a thread',
+          activePrefix: 'Active: ',
+          newThread: 'New thread — saves after a reply',
+          loadingStream: 'Streaming…',
+          japanese: 'Translate to Japanese',
+        },
+        ja: {
+          brand: 'Dama — ローカル (AN1+AN2+AN3)',
+          chat: 'チャット',
+          profile: 'プロフィール',
+          share: '共有',
+          shareCopied: '会話リンクをコピーしました。',
+          shareNoConversation: '先にチャットを作成するか開いてください。',
+          placeholder: 'AN1 と AN2 を横断して質問…',
+          enterHint: 'Enterで送信 · Shift+Enterで改行',
+          newChat: '新しいチャット',
+          pastChats: '過去のチャット',
+          noSaved: '保存済みのチャットはまだありません。',
+          noThread: 'スレッドを選択',
+          activePrefix: '選択中: ',
+          newThread: '新しいスレッド - 返信後に保存されます',
+          loadingStream: 'ストリーミング中…',
+          japanese: '日本語で回答',
+        },
+      };
+
+      function getUiLang() {
+        try {
+          const v = (localStorage.getItem('dama_ui_lang') || '').trim().toLowerCase();
+          if (v === 'ja') return 'ja';
+        } catch (e) {}
+        return 'en';
+      }
+
+      function setUiLang(lang) {
+        const next = lang === 'ja' ? 'ja' : 'en';
+        try { localStorage.setItem('dama_ui_lang', next); } catch (e) {}
+        if (uiLangEl) uiLangEl.value = next;
+        applyUiText(next);
+      }
+
+      function applyUiText(lang) {
+        const t = UI_TEXT[lang] || UI_TEXT.en;
+        const brandEl = document.getElementById('brandName');
+        const chatHdr = document.querySelector('.chatCol .hdr .hdrLabel');
+        const profileBtnEl = document.getElementById('profileBtn');
+        const newConvBtnEl = document.getElementById('newConvBtn');
+        const shareConvBtnEl = document.getElementById('shareConvBtn');
+        const convTitleEl = document.querySelector('.convTitle');
+        const convHintEl = document.getElementById('convPanelHint');
+        const refEmpty = document.getElementById('readingEmpty');
+        if (brandEl) brandEl.textContent = t.brand;
+        if (chatHdr) chatHdr.textContent = t.chat;
+        if (profileBtnEl) profileBtnEl.textContent = t.profile;
+        if (newConvBtnEl) newConvBtnEl.textContent = t.newChat;
+        if (shareConvBtnEl) shareConvBtnEl.textContent = t.share;
+        if (convTitleEl) convTitleEl.textContent = t.pastChats;
+        if (convHintEl && !activeConversationId) convHintEl.textContent = t.noThread;
+        if (qEl) qEl.placeholder = t.placeholder;
+        if (enterHintEl) enterHintEl.textContent = t.enterHint;
+        if (stopAskBtn) stopAskBtn.title = t.loadingStream;
+        if (refEmpty && !refEmpty.dataset.lockedText) {
+          refEmpty.textContent = refEmpty.textContent;
+        }
+      }
+
+      function renderChatMarkdown(text) {
+        return renderMarkdown(text || '');
+      }
+
+      setUiLang(getUiLang());
+
+      let _activeCommentaryId = '';
+      let _audMap = null;
+      let _audMapLoad = null;
+      let _commAudio = null;
+      let _commAudioSeg = null; // { key, file, start_s, end_s }
+      let _commAudioTick = null;
+      let _commAudioUserSeeking = false;
+      let _commAudioLastUiUpdate = 0;
+
+      function setCommAudioStatus(msg) {
+        if (!commAudioStatusEl) return;
+        commAudioStatusEl.textContent = (msg || '').toString();
+      }
+
+      function _fmtTime(secs) {
+        const s = Math.max(0, Number(secs) || 0);
+        const m = Math.floor(s / 60);
+        const r = Math.floor(s - m * 60);
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function _syncCommAudioUi() {
+        try {
+          if (!commAudioSeekEl || !commAudioTimeEl) return;
+          if (!_commAudioSeg || !_commAudio) {
+            if (commAudioSeekWrapEl) commAudioSeekWrapEl.style.display = 'none';
+            commAudioSeekEl.disabled = true;
+            commAudioSeekEl.min = '0';
+            commAudioSeekEl.max = '100';
+            commAudioSeekEl.value = '0';
+            commAudioTimeEl.textContent = '--:-- / --:--';
+            return;
+          }
+          if (commAudioSeekWrapEl) commAudioSeekWrapEl.style.display = 'inline-flex';
+          const startS = Number(_commAudioSeg.start_s);
+          const endS = Number(_commAudioSeg.end_s);
+          const t = Number(_commAudio.currentTime || 0);
+          if (!Number.isFinite(startS) || !Number.isFinite(endS) || endS <= startS) return;
+
+          commAudioSeekEl.disabled = false;
+          commAudioSeekEl.min = String(startS);
+          commAudioSeekEl.max = String(endS);
+          if (!_commAudioUserSeeking) {
+            const clamped = Math.min(Math.max(t, startS), endS);
+            commAudioSeekEl.value = String(clamped);
+          }
+          const cur = Math.min(Math.max(t - startS, 0), Math.max(endS - startS, 0));
+          const dur = Math.max(endS - startS, 0);
+          commAudioTimeEl.textContent = _fmtTime(cur) + ' / ' + _fmtTime(dur);
+        } catch (e) {}
+      }
+
+      async function loadAudioMapOnce() {
+        if (_audMap) return _audMap;
+        if (_audMapLoad) return _audMapLoad;
+        _audMapLoad = (async () => {
+          try {
+            const m = await fetchJson('/aud/audio_map.json', { method: 'GET' });
+            _audMap = (m && typeof m === 'object') ? m : {};
+          } catch (e) {
+            _audMap = {};
+          }
+          return _audMap;
+        })();
+        return _audMapLoad;
+      }
+
+      function _syncCommAudioButtons(state) {
+        // state: 'idle' | 'playing' | 'paused'
+        if (!commAudioPlayBtn || !commAudioPauseBtn || !commAudioStopBtn) return;
+        if (state === 'playing') {
+          commAudioPlayBtn.style.display = 'none';
+          commAudioPauseBtn.style.display = '';
+          commAudioStopBtn.style.display = '';
+        } else if (state === 'paused') {
+          commAudioPlayBtn.style.display = '';
+          commAudioPauseBtn.style.display = 'none';
+          commAudioStopBtn.style.display = '';
+        } else {
+          commAudioPlayBtn.style.display = '';
+          commAudioPauseBtn.style.display = 'none';
+          commAudioStopBtn.style.display = 'none';
+        }
+        _syncCommAudioUi();
+      }
+
+      function _stopCommAudioInternal({ quiet } = {}) {
+        try {
+          if (_commAudio) {
+            _commAudio.pause();
+            _commAudio.currentTime = 0;
+          }
+        } catch (e) {}
+        _commAudioSeg = null;
+        if (!quiet) setCommAudioStatus('');
+        _syncCommAudioButtons('idle');
+      }
+
+      function _installBoundaryEnforcer() {
+        if (_commAudioTick) return;
+        _commAudioTick = setInterval(() => {
+          try {
+            if (!_commAudio || !_commAudioSeg) return;
+            const now = Date.now();
+            // Keep UI responsive without updating on every tick while the user is dragging the slider.
+            if (now - _commAudioLastUiUpdate > 180) {
+              _commAudioLastUiUpdate = now;
+              _syncCommAudioUi();
+            }
+            const endS = Number(_commAudioSeg.end_s);
+            if (!Number.isFinite(endS) || endS <= 0) return;
+            const t = Number(_commAudio.currentTime || 0);
+            if (t >= endS - 0.05) {
+              _stopCommAudioInternal({ quiet: true });
+              setCommAudioStatus('Done.');
+            }
+          } catch (e) {}
+        }, 120);
+      }
+      const refModeRow = document.getElementById('refModeRow');
+      const refModeSuttaBtn = document.getElementById('refModeSutta');
+      const refModeLinksBtn = document.getElementById('refModeLinks');
+      const panelSutta = document.getElementById('panelSutta');
+      const panelLinks = document.getElementById('panelLinks');
+      const chainSummaryEl = document.getElementById('chainSummary');
+      const chainVisualEl = document.getElementById('chainVisual');
+      const refLinksListEl = document.getElementById('refLinksList');
+      const REF_MODE_KEY = 'dama_ref_panel_mode';
+      const profileBackdrop = document.getElementById('profileBackdrop');
+      const profileBtn = document.getElementById('profileBtn');
+      const profileGreet = document.getElementById('profileGreet');
+      const profileHintEl = document.getElementById('profileHint');
+      const profileNameInput = document.getElementById('profileNameInput');
+      const profileSave = document.getElementById('profileSave');
+      const profileSignOut = document.getElementById('profileSignOut');
+      const PROFILE_KEY = 'an1_profile_name';
+      const ollamaBackdrop = document.getElementById('ollamaBackdrop');
+      const ollamaMsg = document.getElementById('ollamaMsg');
+      const ollamaRetryBtn = document.getElementById('ollamaRetry');
+      const ollamaNoLlmBtn = document.getElementById('ollamaNoLlm');
+      const ollamaCloseBtn = document.getElementById('ollamaClose');
+      let suttaRaw = '';
+      let lastSuttaParagraphMeta = null;
+      let _lastQueryChunks = [];
+      let _pendingRefJump = null; // { kind: 'sutta'|'commentary', ref: 'AN ...'|'cAN ...' }
+      // #region agent log
+      __agentDbg('H1', 'an1_app.py:inline_js:init', 'Reference panel element probe', {
+        hasRefModeRow: !!refModeRow,
+        hasRefModeSuttaBtn: !!refModeSuttaBtn,
+        hasRefModeLinksBtn: !!refModeLinksBtn,
+        hasPanelSutta: !!panelSutta,
+        hasPanelLinks: !!panelLinks,
+        hasChainSummaryEl: !!chainSummaryEl,
+        hasChainVisualEl: !!chainVisualEl,
+        hasRefLinksListEl: !!refLinksListEl,
+      });
+      // #endregion agent log
+
+      /**
+       * Partition raw sutta into contiguous [start,end) ranges covering every character (for future highlight offsets).
+       */
+      function partitionIntoParagraphs(raw) {
+        if (raw == null || raw.length === 0) return [{ start: 0, end: 0 }];
+        if (/\\n\\n/.test(raw)) {
+          const r = [];
+          let start = 0;
+          const re = /\\n\\n+/g;
+          let m;
+          while ((m = re.exec(raw)) !== null) {
+            r.push({ start: start, end: m.index });
+            start = m.index + m[0].length;
+          }
+          r.push({ start: start, end: raw.length });
+          return r;
+        }
+        const sents = [];
+        const re = /[\\s\\S]*?[.!?](?:\\s+|$)/g;
+        let m;
+        while ((m = re.exec(raw)) !== null) {
+          sents.push({ start: m.index, end: m.index + m[0].length });
+        }
+        if (sents.length === 0) {
+          return [{ start: 0, end: raw.length }];
+        }
+        const lastEnd = sents[sents.length - 1].end;
+        if (lastEnd < raw.length) {
+          sents.push({ start: lastEnd, end: raw.length });
+        }
+        const ranges = [];
+        let gStart = sents[0].start;
+        let gEnd = sents[0].end;
+        let sentCount = 1;
+        for (let i = 1; i < sents.length; i++) {
+          const next = sents[i];
+          const candEnd = next.end;
+          const candLen = candEnd - gStart;
+          const segStart = raw.slice(next.start, Math.min(next.start + 48, next.end));
+          const breakStem = /Monks,\\s+I know not|I know not of any other single thing/i.test(segStart);
+          if (sentCount >= 4 || candLen > 450 || (sentCount >= 2 && breakStem)) {
+            ranges.push({ start: gStart, end: gEnd });
+            gStart = next.start;
+            gEnd = next.end;
+            sentCount = 1;
+          } else {
+            gEnd = candEnd;
+            sentCount++;
+          }
+        }
+        ranges.push({ start: gStart, end: gEnd });
+        return ranges;
+      }
+
+      function getQueryKeywords(query) {
+        if (!query) return [];
+        const words = query.toLowerCase()
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .split(/\s+/)
+          .filter(w => w.length >= 3);
+        const stopwords = new Set([
+          "the", "and", "but", "for", "with", "this", "that", "these", "those",
+          "what", "where", "when", "which", "who", "whom", "whose", "why", "how",
+          "are", "was", "were", "been", "being", "have", "has", "had", "having",
+          "does", "did", "doing", "would", "could", "should", "shall", "will",
+          "can", "may", "might", "must", "about", "above", "below", "after",
+          "before", "some", "any", "all", "each", "few", "more", "most", "other",
+          "such", "than", "too", "very", "commentary", "teacher",
+          "buddha", "dhamma", "sangha", "discourse", "discourses"
+        ]);
+        return words.filter(w => !stopwords.has(w));
+      }
+
+      function highlightKeywords(element, keywords) {
+        if (!element || !keywords || !keywords.length) return;
+        const escaped = keywords.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        const regex = new RegExp('\\b(' + escaped.join('|') + ')\\b', 'gi');
+        const textNodes = [];
+        const walk = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          textNodes.push(walk.currentNode);
+        }
+        for (const node of textNodes) {
+          const text = node.nodeValue || '';
+          if (regex.test(text)) {
+            const frag = document.createDocumentFragment();
+            let lastIdx = 0;
+            regex.lastIndex = 0;
+            let match;
+            while ((match = regex.exec(text)) !== null) {
+              const start = match.index;
+              const matchedText = match[0];
+              if (start > lastIdx) {
+                frag.appendChild(document.createTextNode(text.slice(lastIdx, start)));
+              }
+              const mark = document.createElement('mark');
+              mark.className = 'refMark';
+              mark.textContent = matchedText;
+              frag.appendChild(mark);
+              lastIdx = regex.lastIndex;
+            }
+            if (lastIdx < text.length) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+            }
+            node.parentNode.replaceChild(frag, node);
+          }
+        }
+      }
+
+      function _escapeHtml(s) { return (s ?? '').toString().replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+      function _clearSuttaHighlights() {
+        try {
+          if (!suttaTextEl || !lastSuttaParagraphMeta) return;
+          const parts = lastSuttaParagraphMeta.parts || [];
+          const raw = lastSuttaParagraphMeta.raw || '';
+          const paras = suttaTextEl.querySelectorAll('.refPara');
+          for (let i = 0; i < paras.length && i < parts.length; i++) {
+            const pr = parts[i];
+            const seg = raw.slice(pr.start, pr.end);
+            if (paras[i].textContent !== seg) paras[i].textContent = seg;
+          }
+        } catch (e) {}
+      }
+      function highlightRawRangeInSutta(el, raw, start, end, meta) {
+        try {
+          if (!el || !raw || !lastSuttaParagraphMeta) return;
+          const s = Math.max(0, Math.min(Number(start) || 0, raw.length));
+          const e = Math.max(s, Math.min(Number(end) || 0, raw.length));
+          if (e <= s) return;
+          _clearSuttaHighlights();
+
+          const parts = lastSuttaParagraphMeta.parts || [];
+          const paras = el.querySelectorAll('.refPara');
+          if (!parts.length || !paras.length) return;
+
+          // Highlight can span paragraphs; render mark fragments per paragraph.
+          let firstMark = null;
+          for (let i = 0; i < parts.length && i < paras.length; i++) {
+            const pr = parts[i];
+            const segStart = pr.start;
+            const segEnd = pr.end;
+            if (e <= segStart || s >= segEnd) continue;
+            const a = Math.max(s, segStart);
+            const b = Math.min(e, segEnd);
+            const seg = raw.slice(segStart, segEnd);
+            const localA = a - segStart;
+            const localB = b - segStart;
+            const before = seg.slice(0, localA);
+            const mid = seg.slice(localA, localB);
+            const after = seg.slice(localB);
+            const cls = 'refMark' + ((meta && meta.flash) ? ' flash' : '');
+            paras[i].innerHTML = _escapeHtml(before) + '<mark class="' + cls + '">' + _escapeHtml(mid) + '</mark>' + _escapeHtml(after);
+            if (!firstMark) firstMark = paras[i].querySelector('mark.refMark');
+          }
+          if (firstMark && typeof firstMark.scrollIntoView === 'function') {
+            firstMark.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+          }
+        } catch (e) {}
+      }
+
+      function renderSuttaReading(el, raw) {
+        if (!el) return;
+        el.classList.remove('prose');
+        el.innerHTML = '';
+        el.classList.add('prose');
+        const r = raw == null ? '' : String(raw);
+        const parts = partitionIntoParagraphs(r);
+        lastSuttaParagraphMeta = { raw: r, parts: parts };
+        for (let i = 0; i < parts.length; i++) {
+          const pr = parts[i];
+          const seg = r.slice(pr.start, pr.end);
+          const p = document.createElement('p');
+          p.className = 'refPara';
+          p.textContent = seg;
+          el.appendChild(p);
+        }
+      }
+
+      function _clearCommHighlights() {
+        try {
+          if (!commTextEl) return;
+          const t = commTextEl.getAttribute('data-raw') || '';
+          if (t) commTextEl.textContent = t;
+        } catch (e) {}
+      }
+      function highlightRawRangeInCommentary(el, raw, start, end, meta) {
+        try {
+          if (!el || raw == null) return;
+          const r = String(raw);
+          const s = Math.max(0, Math.min(Number(start) || 0, r.length));
+          const e = Math.max(s, Math.min(Number(end) || 0, r.length));
+          if (e <= s) return;
+          _clearCommHighlights();
+          const before = r.slice(0, s);
+          const mid = r.slice(s, e);
+          const after = r.slice(e);
+          const cls = 'refMark' + ((meta && meta.flash) ? ' flash' : '');
+          el.innerHTML = _escapeHtml(before) + '<mark class="' + cls + '">' + _escapeHtml(mid) + '</mark>' + _escapeHtml(after);
+          const mk = el.querySelector('mark.refMark');
+          if (mk && typeof mk.scrollIntoView === 'function') {
+            mk.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+          }
+        } catch (e) {}
+      }
+
+      function _extractDocBodyFromChunkText(kind, text) {
+        const t = String(text || '');
+        const k = String(kind || '').toLowerCase();
+        if (k === 'commentary') {
+          const i = t.indexOf('TEACHER COMMENTARY:\n');
+          if (i >= 0) return t.slice(i + 'TEACHER COMMENTARY:\n'.length).trim();
+          const j = t.indexOf('TEACHER COMMENTARY:');
+          if (j >= 0) return t.slice(j + 'TEACHER COMMENTARY:'.length).trim();
+          return t.trim();
+        }
+        const i = t.indexOf('SUTTA:\n');
+        if (i >= 0) return t.slice(i + 'SUTTA:\n'.length).trim();
+        const j = t.indexOf('SUTTA:');
+        if (j >= 0) return t.slice(j + 'SUTTA:'.length).trim();
+        return t.trim();
+      }
+      function _findLooseRange(raw, needle) {
+        const r = String(raw || '');
+        const n0 = String(needle || '').trim();
+        if (!r || !n0) return null;
+        // Start with an exact match (fast path).
+        let idx = r.indexOf(n0);
+        if (idx >= 0) return { start: idx, end: idx + n0.length };
+
+        // Loose whitespace match: tokenized needle, joined by \s+.
+        const n = n0.replace(/\s+/g, ' ').trim();
+        const toks = n.split(' ').filter(Boolean).slice(0, 28);
+        if (toks.length < 4) return null;
+        const escTok = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const pat = toks.map(escTok).join('\\s+');
+        const re = new RegExp(pat, 'i');
+        const m = re.exec(r);
+        if (m && m.index != null) return { start: m.index, end: m.index + m[0].length };
+        return null;
+      }
+
+      function _tryJumpAndHighlight(kind, ref) {
+        try {
+          const k = (kind || '').toString().toLowerCase();
+          const r = normalizeSuttaCiteRef(ref);
+          if (!r) return false;
+
+          if (k === 'commentary') {
+            const commRaw = (commTextEl && commTextEl.getAttribute('data-raw')) ? (commTextEl.getAttribute('data-raw') || '') : (commTextEl ? commTextEl.textContent : '');
+            const wanted = _lastQueryChunks
+              .filter((c) => ((c && c.kind) ? String(c.kind).toLowerCase() : '') === 'commentary')
+              .filter((c) => normalizeSuttaCiteRef(String(c.commentary_id || '')) === r || normalizeSuttaCiteRef('c' + String(c.suttaid || '')) === r)
+              .sort((a, b) => String(b.text || '').length - String(a.text || '').length)[0];
+            if (!wanted) return false;
+            const body = _extractDocBodyFromChunkText('commentary', wanted.text || '');
+            const rng = _findLooseRange(commRaw || '', body.slice(0, 320));
+            if (!rng) return false;
+            highlightRawRangeInCommentary(commTextEl, commRaw || '', rng.start, rng.end, { flash: true });
+            return true;
+          }
+
+          // sutta
+          const wanted = _lastQueryChunks
+            .filter((c) => ((c && c.kind) ? String(c.kind).toLowerCase() : '') === 'sutta')
+            .filter((c) => normalizeSuttaCiteRef(String(c.suttaid || '')) === r)
+            .sort((a, b) => String(b.text || '').length - String(a.text || '').length)[0];
+          if (!wanted) return false;
+          const body = _extractDocBodyFromChunkText('sutta', wanted.text || '');
+          const rng = _findLooseRange(suttaRaw || '', body.slice(0, 320));
+          if (!rng) return false;
+          highlightRawRangeInSutta(suttaTextEl, suttaRaw || '', rng.start, rng.end, { flash: true });
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function syncUiHints() {
+        if (qEl) qEl.placeholder = 'Ask across AN1 and AN2…';
+        if (readingEmptyEl) {
+          readingEmptyEl.textContent =
+            'Click an (AN …) or (cAN …) citation in chat to open sutta and commentary here. When a sutta has link metadata, use Sutta / Links above.';
+        }
+        if (refModeRow) refModeRow.style.display = 'none';
+        if (panelSutta && panelLinks && refModeSuttaBtn && refModeLinksBtn) {
+          panelLinks.style.display = 'none';
+          panelSutta.style.display = '';
+          refModeSuttaBtn.classList.add('primary');
+          refModeLinksBtn.classList.remove('primary');
+        }
+      }
+
+      function getRefMode() {
+        try {
+          const m = (localStorage.getItem(REF_MODE_KEY) || 'sutta').toLowerCase();
+          return m === 'links' ? 'links' : 'sutta';
+        } catch (e) {
+          return 'sutta';
+        }
+      }
+
+      function setRefMode(m) {
+        const v = m === 'links' ? 'links' : 'sutta';
+        try {
+          localStorage.setItem(REF_MODE_KEY, v);
+        } catch (e) {}
+        if (!refModeSuttaBtn || !refModeLinksBtn) return;
+        refModeSuttaBtn.classList.toggle('primary', v === 'sutta');
+        refModeLinksBtn.classList.toggle('primary', v === 'links');
+        if (!refModeRow || refModeRow.style.display === 'none') return;
+        if (panelSutta) panelSutta.style.display = v === 'sutta' ? '' : 'none';
+        if (panelLinks) panelLinks.style.display = v === 'links' ? '' : 'none';
+      }
+
+      function renderChainVisual(chain) {
+        if (!chainVisualEl || !chainSummaryEl) return;
+        if (!chain || typeof chain !== 'object') {
+          chainSummaryEl.textContent = '';
+          chainVisualEl.textContent = '(no chain for this discourse)';
+          return;
+        }
+        const cat = (chain.category || '').toString().trim();
+        const items = Array.isArray(chain.items) ? chain.items : [];
+        const n = chain.count != null ? Number(chain.count) : items.length;
+        const ord = !!chain.is_ordered;
+        chainSummaryEl.textContent =
+          (cat ? 'Category: ' + cat + ' · ' : '') + (ord ? 'Ordered' : 'Unordered') + (n ? ' · ' + n + ' items' : '');
+        if (!items.length) {
+          chainVisualEl.textContent = '';
+          return;
+        }
+        const sep = ord ? '→' : '↓';
+        const parts = [];
+        for (let i = 0; i < items.length; i++) {
+          parts.push('<div class="chainNode">' + esc(String(items[i])) + '</div>');
+          if (i < items.length - 1) {
+            parts.push('<div class="chainFlowSep" aria-hidden="true">' + sep + '</div>');
+          }
+        }
+        chainVisualEl.innerHTML = '<div class="chainFlow">' + parts.join('') + '</div>';
+      }
+
+      const LLM_PREF_KEY = 'dama_use_llm';
+      function getUseLlm() {
+        try {
+          const v = (localStorage.getItem(LLM_PREF_KEY) || '').trim().toLowerCase();
+          if (v === '0' || v === 'false' || v === 'no' || v === 'off') return false;
+          if (v === '1' || v === 'true' || v === 'yes' || v === 'on') return true;
+        } catch (e) {}
+        return true; // default: try to use Ollama/LLM
+      }
+      function setUseLlm(v) {
+        try {
+          localStorage.setItem(LLM_PREF_KEY, v ? '1' : '0');
+        } catch (e) {}
+      }
+      function isLikelyOllamaDown(err) {
+        const s = String((err && err.message) ? err.message : err || '').toLowerCase();
+        return (
+          s.includes('ollama') ||
+          s.includes('11434') ||
+          s.includes('connection refused') ||
+          s.includes('failed to establish a new connection') ||
+          s.includes('max retries exceeded')
+        );
+      }
+      function showOllamaModal(message) {
+        if (!ollamaBackdrop) return;
+        if (ollamaMsg) {
+          const m = (message && String(message).trim()) ? String(message).trim() : '';
+          ollamaMsg.textContent = m || "This app is set to use Ollama for LLM answers, but it can't reach http://localhost:11434.";
+        }
+        ollamaBackdrop.classList.add('open');
+      }
+      function closeOllamaModal() {
+        if (!ollamaBackdrop) return;
+        ollamaBackdrop.classList.remove('open');
+      }
+
+      function _sidToScSlug(sid) {
+        const s = String(sid || '').trim();
+        if (!s) return '';
+        // "AN 1.1.1" -> "an1.1.1"
+        const slug = s.toLowerCase().replace(/\s+/g, '');
+        // Local corpus sometimes uses internal subdivisions (e.g. "AN 2.1.2") where SuttaCentral uses a simpler ID.
+        // Map known aliases so external links land on the right discourse.
+        if (slug === 'an2.1.2') return 'an2.2';
+        return slug;
+      }
+      function renderReferenceLinks(sid, cid, scUrl, scId, scSuttaText) {
+        if (!refLinksListEl) return;
+        const slug = _sidToScSlug(sid);
+        const items = [];
+        if (cid) items.push('<div class="muted small">Commentary id: <code>' + esc(String(cid)) + '</code></div>');
+        if (sid) items.push('<div class="muted small">Reference: <code>' + esc(String(sid)) + '</code></div>');
+        const scUrlClean = (scUrl && String(scUrl).trim()) ? String(scUrl).trim() : '';
+        const scIdClean = (scId && String(scId).trim()) ? String(scId).trim() : '';
+        if (scUrlClean || scIdClean || slug) {
+          const scBase = 'https://suttacentral.net/';
+          const scSlug = encodeURIComponent(scIdClean || slug);
+          const scPlainQuery = 'lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin';
+
+          let pageUrl = scUrlClean || (scBase + scSlug);
+          // Prefer the plain Sujato English translation view for consistency.
+          // If sc_url is already a translation path, normalize querystring; otherwise construct translation URL.
+          try {
+            const hasTranslationPath = /\/en\/sujato\b/i.test(pageUrl);
+            if (!hasTranslationPath) {
+              // If sc_url is just https://suttacentral.net/an2.2 or similar, rewrite to /en/sujato.
+              pageUrl = scBase + scSlug + '/en/sujato';
+            } else {
+              // Strip any existing query so we can enforce the plain layout.
+              pageUrl = pageUrl.split('?')[0];
+            }
+            pageUrl = pageUrl + '?' + scPlainQuery;
+          } catch (e) {}
+          const searchQ = scIdClean || slug || sid || '';
+          const searchUrl = 'https://suttacentral.net/search?query=' + encodeURIComponent(searchQ);
+          items.push('<div style="margin-top:6px;"><a href="' + escAttr(pageUrl) + '" target="_blank" rel="noopener noreferrer">SuttaCentral (discourse page)</a></div>');
+          items.push('<div><a href="' + escAttr(searchUrl) + '" target="_blank" rel="noopener noreferrer">SuttaCentral (search)</a></div>');
+        } else {
+          items.push('<div class="muted small">(no external links for this item)</div>');
+        }
+
+        const scTxt = (scSuttaText != null ? String(scSuttaText) : '').trim();
+        if (scTxt) {
+          const MAX_PREVIEW = 900;
+          const preview = scTxt.length > MAX_PREVIEW ? (scTxt.slice(0, MAX_PREVIEW) + '…') : scTxt;
+          items.push(
+            '<details class="scBlock">' +
+              '<summary>SuttaCentral text</summary>' +
+              '<div class="scBody">' + esc(preview) + '</div>' +
+            '</details>'
+          );
+        }
+        refLinksListEl.innerHTML = items.join('');
+
+        // Always provide an in-panel full-text view via iframe (works even when sc_sutta is missing).
+        // This avoids CORS/HTML parsing issues and keeps the plain layout URL used above.
+        if (!scTxt && (scUrlClean || scIdClean || slug)) {
+          try {
+            const scBase = 'https://suttacentral.net/';
+            const scSlug = encodeURIComponent(scIdClean || slug);
+            const scPlainQuery = 'lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin';
+            let pageUrl = scUrlClean || (scBase + scSlug);
+            const hasTranslationPath = /\/en\/sujato\b/i.test(pageUrl);
+            if (!hasTranslationPath) pageUrl = scBase + scSlug + '/en/sujato';
+            else pageUrl = pageUrl.split('?')[0];
+            pageUrl = pageUrl + '?' + scPlainQuery;
+            const iframeHtml =
+              '<details class="scBlock">' +
+                '<summary>SuttaCentral text (embedded)</summary>' +
+                '<div class="scBody" style="padding:0;">' +
+                  '<iframe src="' + escAttr(pageUrl) + '" ' +
+                    'style="width:100%;height:60vh;border:0;background:transparent;" ' +
+                    'referrerpolicy="no-referrer" loading="lazy"></iframe>' +
+                '</div>' +
+              '</details>';
+            refLinksListEl.insertAdjacentHTML('beforeend', iframeHtml);
+          } catch (e) {}
+        }
+      }
+
+      let _gongAudio = null;
+      let _gongPrimed = false;
+      /** Browsers block unmuted play() after async unless audio was started during a user gesture; prime with a silent play. */
+      function primeGongAudioFromUserGesture() {
+        if (_gongPrimed) return;
+        try {
+          if (!_gongAudio) {
+            _gongAudio = new Audio('/assets/gong.mp3?v=79191');
+            _gongAudio.preload = 'auto';
+            _gongAudio.volume = 0.52;
+          }
+          _gongAudio.muted = true;
+          _gongAudio.pause();
+          _gongAudio.currentTime = 0;
+          const p = _gongAudio.play();
+          const after = () => {
+            try {
+              _gongAudio.pause();
+              _gongAudio.currentTime = 0;
+              _gongAudio.muted = false;
+              _gongAudio.volume = 0.52;
+              _gongPrimed = true;
+            } catch (e2) {}
+          };
+          if (p && typeof p.then === 'function') p.then(after).catch(after);
+          else after();
+        } catch (e) {}
+      }
+      (function installGongGesturePrime() {
+        let done = false;
+        const onFirst = () => {
+          if (done) return;
+          done = true;
+          document.removeEventListener('pointerdown', onFirst, true);
+          document.removeEventListener('keydown', onFirst, true);
+          primeGongAudioFromUserGesture();
+        };
+        document.addEventListener('pointerdown', onFirst, { capture: true });
+        document.addEventListener('keydown', onFirst, { capture: true });
+      })();
+      function playPing() {
+        try {
+          if (!_gongAudio) {
+            _gongAudio = new Audio('/assets/gong.mp3?v=79191');
+            _gongAudio.preload = 'auto';
+            _gongAudio.volume = 0.52;
+          }
+          _gongAudio.muted = false;
+          _gongAudio.volume = 0.52;
+          _gongAudio.pause();
+          _gongAudio.currentTime = 0;
+          void _gongAudio.play().catch(() => {});
+        } catch (e) {}
+      }
+
+      // Moved citation/markdown helpers to /static/ui_linkify.js (globals: esc, escAttr, normalizeSuttaCiteRef, citeOpenButton, renderMarkdown, ...).
+
+      function linkifyCitationsInElement(rootEl) {
+        if (!rootEl) return;
+        const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+          acceptNode: (node) => {
+            try {
+              const p = node.parentElement;
+              if (!p) return NodeFilter.FILTER_REJECT;
+              if (p.closest('a, pre, code, textarea, button, script, style')) return NodeFilter.FILTER_REJECT;
+              const t = (node.nodeValue || '');
+              if (t.indexOf('AN') < 0 && t.indexOf('cAN') < 0 && t.indexOf('pAN') < 0) return NodeFilter.FILTER_REJECT;
+              return NodeFilter.FILTER_ACCEPT;
+            } catch {
+              return NodeFilter.FILTER_REJECT;
+            }
+          },
+        });
+
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+        // Match both parenthesized and bare citations, e.g. "(AN 1.10.17)" or "AN 1.10.17,".
+        // Keep it conservative: only AN/cAN/pAN + digits/dots.
+        const re = /\b(cAN|pAN|AN)\s*\d+(?:\.\d+)*\b/gi;
+        for (const n of nodes) {
+          const text = n.nodeValue || '';
+          re.lastIndex = 0;
+          if (!re.test(text)) continue;
+          re.lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          let m;
+          while ((m = re.exec(text)) !== null) {
+            const start = m.index;
+            const end = re.lastIndex;
+            if (start > last) frag.appendChild(document.createTextNode(text.slice(last, start)));
+
+            const inner = text.slice(start, end);
+            const norm = normalizeSuttaCiteRef(inner);
+            const kind = norm.toLowerCase().startsWith('can ') ? 'commentary' : 'sutta';
+            const a = document.createElement('a');
+            a.href = '#';
+            a.className = 'cite cite-open';
+            a.setAttribute('data-kind', kind);
+            a.setAttribute('data-ref', norm);
+            a.textContent = norm;
+            frag.appendChild(a);
+
+            last = end;
+          }
+          if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+          n.parentNode.replaceChild(frag, n);
+        }
+      }
+      function attachCodeCopyButtons(rootEl) {
+        rootEl.querySelectorAll('.md pre').forEach((pre) => {
+          if (pre.closest('.preWrap')) return;
+          const wrap = document.createElement('div');
+          wrap.className = 'preWrap';
+          const parent = pre.parentNode;
+          parent.insertBefore(wrap, pre);
+          wrap.insertBefore(pre, wrap.firstChild);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'codeCopy';
+          btn.textContent = 'Copy';
+          btn.addEventListener('click', () => {
+            const code = pre.querySelector('code');
+            const t = (code ? code.innerText : pre.innerText) || '';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(t).catch(() => {});
+            }
+          });
+          wrap.appendChild(btn);
+        });
+      }
+      function setChatStatus(s) { chatStatusEl.textContent = s || ''; }
+      function setIdxStatus(s) { idxStatusEl.textContent = s || ''; }
+
+      let selectedId = null;
+      let activeConversationId = null;
+      let chat = [];
+      let lastUserQuestion = '';
+      let askAbort = null;
+      let askBusy = false;
+
+      function clearChatUi() {
+        chat = [];
+        lastUserQuestion = '';
+        if (chatLogEl) chatLogEl.innerHTML = '';
+        if (regenBtn) regenBtn.disabled = true;
+      }
+
+      function resizeComposer() {
+        if (!qEl) return;
+        qEl.style.height = 'auto';
+        qEl.style.height = Math.min(qEl.scrollHeight, 180) + 'px';
+      }
+
+      function setComposerBusy(busy) {
+        askBusy = busy;
+        if (askBtn) askBtn.disabled = busy;
+        if (stopAskBtn) stopAskBtn.style.display = busy ? 'inline-block' : 'none';
+        if (regenBtn) regenBtn.disabled = !lastUserQuestion || busy;
+        if (rebuildBtn) rebuildBtn.disabled = busy;
+      }
+
+      function removeLastUserMessage() {
+        if (!chat.length) return;
+        const last = chat[chat.length - 1];
+        if (last.role !== 'user') return;
+        chat.pop();
+        const nodes = chatLogEl.querySelectorAll('.msg.user');
+        const lastNode = nodes[nodes.length - 1];
+        if (lastNode) lastNode.remove();
+      }
+
+      function appendMsg(role, text, meta) {
+        if (!chatLogEl) return;
+        const id = 'm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        chat.push({ id, role, text, meta: meta || null, rating: 0 });
+        const wrap = document.createElement('div');
+        wrap.className = 'msg ' + (role === 'user' ? 'user' : 'asst');
+        const b = document.createElement('div');
+        b.className = 'bubble' + ((meta && meta.error) ? ' bubbleErr' : '');
+        if (role === 'user') {
+          b.textContent = text || '';
+        } else {
+          b.innerHTML = renderMarkdown(text || '');
+          linkifyCitationsInElement(b);
+          attachCodeCopyButtons(b);
+        }
+        wrap.appendChild(b);
+        if (role !== 'user') {
+          const footer = document.createElement('div');
+          footer.className = 'msgFooter';
+          const lat = (meta && meta.latency_ms != null) ? Math.round(Number(meta.latency_ms)) : null;
+          if (lat != null && !Number.isNaN(lat)) {
+            const latEl = document.createElement('span');
+            latEl.className = 'muted small';
+            latEl.textContent = lat + ' ms';
+            latEl.style.marginRight = '6px';
+            footer.appendChild(latEl);
+          }
+          const copyWhole = document.createElement('button');
+          copyWhole.type = 'button';
+          copyWhole.className = 'thumb';
+          copyWhole.textContent = 'Copy';
+          copyWhole.title = 'Copy full answer';
+          copyWhole.addEventListener('click', () => {
+            const t = text || '';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(t).catch(() => {});
+            }
+          });
+          footer.appendChild(copyWhole);
+
+          if (meta && meta.error && meta.retryQuestion) {
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.className = 'thumb';
+            retry.textContent = 'Retry';
+            retry.addEventListener('click', () => {
+              wrap.remove();
+              chat = chat.filter((m) => m.id !== id);
+              void askWithQuestion(meta.retryQuestion, { fromInput: false });
+            });
+            footer.appendChild(retry);
+          }
+
+          const spacer = document.createElement('div');
+          spacer.style.flex = '1';
+          footer.appendChild(spacer);
+
+          if (!(meta && meta.error)) {
+            const up = document.createElement('button');
+            up.type = 'button';
+            up.className = 'thumb';
+            up.textContent = '👍';
+            const down = document.createElement('button');
+            down.type = 'button';
+            down.className = 'thumb';
+            down.textContent = '👎';
+
+            function setRating(r) {
+              chat = chat.map((m) => (m.id === id ? { ...m, rating: r } : m));
+              up.classList.toggle('active', r === 1);
+              down.classList.toggle('active', r === -1);
+              fetchJson('/api/feedback', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  message_id: id,
+                  rating: r,
+                  question: (meta && meta.question) || '',
+                  answer: text || '',
+                  sources: (meta && meta.sources) || [],
+                }),
+              }).catch(() => {});
+            }
+            up.addEventListener('click', () => setRating(1));
+            down.addEventListener('click', () => setRating(-1));
+            footer.appendChild(up);
+            footer.appendChild(down);
+          }
+
+          b.appendChild(footer);
+        }
+        chatLogEl.appendChild(wrap);
+        chatLogEl.scrollTop = chatLogEl.scrollHeight;
+      }
+
+      function hydrateChatFromHistory(items) {
+        chatLogEl.innerHTML = '';
+        chat = [];
+        lastUserQuestion = '';
+        const ordered = (items || []).slice();
+        for (let i = 0; i < ordered.length; i++) {
+          const row = ordered[i];
+          const q = (row.q != null) ? String(row.q) : '';
+          const a = (row.a != null) ? String(row.a) : '';
+          if (!q.trim() && !a.trim()) continue;
+          if (q.trim()) appendMsg('user', q, null);
+          appendMsg('asst', a.trim() ? a : '(no answer)', {
+            question: q,
+            sources: [],
+            latency_ms: row.latency_ms != null ? Math.round(Number(row.latency_ms)) : null,
+          });
+        }
+        if (ordered.length) {
+          const last = ordered[ordered.length - 1];
+          lastUserQuestion = (last.q != null) ? String(last.q).trim() : '';
+        }
+        regenBtn.disabled = !lastUserQuestion || askBusy;
+        chatLogEl.scrollTop = chatLogEl.scrollHeight;
+      }
+
+      async function fetchJson(url, opts) {
+        const o = Object.assign({ cache: 'no-store' }, opts || {});
+        if (window.__DAMA_SEND_CREDENTIALS) {
+          o.credentials = 'include';
+        }
+        if (window.__DAMA_FIREBASE_REQUIRED && window.firebase && firebase.auth().currentUser) {
+          try {
+            const t = await firebase.auth().currentUser.getIdToken();
+            o.headers = Object.assign({}, o.headers || {}, { Authorization: 'Bearer ' + t });
+          } catch (e) {}
+        }
+        const res = await fetch(url, o);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const d = data.detail;
+          const msg = typeof d === 'string' ? d : JSON.stringify(d || data);
+          throw new Error(msg || res.statusText);
+        }
+        return data;
+      }
+
+      async function postPedagogy(kind, payload) {
+        if (!window.__DAMA_SEND_CREDENTIALS && !window.__DAMA_FIREBASE_REQUIRED) return;
+        try {
+          await fetchJson('/api/pedagogy/event', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ kind: String(kind || 'event').slice(0, 128), payload: payload || {} }),
+          });
+        } catch (e) {
+          /* optional analytics */
+        }
+      }
+
+      async function syncAccountMe() {
+        if (!window.__DAMA_SEND_CREDENTIALS && !window.__DAMA_FIREBASE_REQUIRED) return;
+        try {
+          const me = await fetchJson('/api/auth/me');
+          window.__damaAccount = me;
+        } catch (e) {
+          /* open chat or not logged in */
+        }
+      }
+
+      function getCurrentConversationShareUrl() {
+        const cid = (activeConversationId || '').trim();
+        if (!cid) return '';
+        const url = new URL(window.location.href);
+        url.searchParams.set('conversation', cid);
+        return url.toString();
+      }
+
+      async function shareCurrentConversation() {
+        const url = getCurrentConversationShareUrl();
+        if (!url) {
+          setChatStatus(UI_TEXT[getUiLang()].shareNoConversation);
+          return;
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+            setChatStatus(UI_TEXT[getUiLang()].shareCopied);
+          } else {
+            window.prompt('Copy conversation link', url);
+          }
+        } catch (e) {
+          window.prompt('Copy conversation link', url);
+        }
+      }
+
+      function hydrateConversationFromUrl() {
+        try {
+          const url = new URL(window.location.href);
+          const cid = (url.searchParams.get('conversation') || '').trim();
+          if (!cid) return;
+          void selectConversation(cid);
+        } catch (e) {}
+      }
+
+      async function boot() {
+        try {
+          applyUiText(getUiLang());
+          await syncAccountMe();
+          await refreshIndexStatus();
+          await refreshConversationList();
+          hydrateConversationFromUrl();
+        } catch (e) {
+          setChatStatus('Startup: ' + (e && e.message ? e.message : e));
+        }
+      }
+
+      async function refreshIndexStatus() {
+        try {
+          const data = await fetchJson('/api/index_status');
+          const mode = (data.mode || '').toString();
+          const brandEl = document.getElementById('brandName');
+          if (brandEl) {
+            const lang = getUiLang();
+            brandEl.textContent = mode === 'vertex'
+              ? (lang === 'ja' ? 'Dama — Vertex (AN1+AN2+AN3)' : 'Dama — Vertex (AN1+AN2+AN3)')
+              : UI_TEXT[lang].brand;
+          }
+          const n1 = Number(data.count) || 0;
+          const n2 = Number(data.an2_count) || 0;
+          const n3 = Number(data.an3_count) || 0;
+          const v1 = data.vertex_an1_chunks != null ? Number(data.vertex_an1_chunks) : null;
+          const v2 = data.vertex_an2_chunks != null ? Number(data.vertex_an2_chunks) : null;
+          const v3 = data.vertex_an3_chunks != null ? Number(data.vertex_an3_chunks) : null;
+          const line =
+            mode === 'vertex'
+              ? (data.exists
+                  ? (v1 != null && v2 != null && v3 != null && (v1 > 0 || v2 > 0 || v3 > 0)
+                      ? ('Vertex · ' + n1 + ' chunks (AN1: ' + v1 + ' · AN2: ' + v2 + ' · AN3: ' + v3 + ')')
+                      : ('Vertex · ' + n1 + ' chunks'))
+                  : 'Vertex corpus missing')
+              : 'Index: AN1: ' + n1 + ' · AN2: ' + n2 + ' · AN3: ' + n3 + (mode ? ' · ' + mode : '');
+          setIdxStatus(line);
+          const tip = [
+            data.build,
+            data.mode,
+            data.embedding_model,
+            data.manifest_gcs,
+            data.manifest_path,
+            data.manifest_shard_count != null ? 'shards: ' + data.manifest_shard_count : '',
+            data.bundle_gcs,
+            data.bundle_path,
+            data.error,
+            data.an1_path,
+            data.an2_path,
+            data.an3_path,
+            data.persist_dir,
+            data.persist_an2_dir,
+            data.persist_an3_dir,
+            data.vertex_note,
+          ]
+            .filter(Boolean)
+            .join('\\n');
+          idxStatusEl.title = tip || '';
+        } catch {
+          setIdxStatus('unknown');
+          idxStatusEl.title = '';
+        }
+      }
+
+      async function refreshConversationList() {
+        try {
+          const data = await fetchJson('/api/conversations');
+          const rows = data.conversations || [];
+          convListEl.innerHTML = '';
+          if (!rows.length) {
+            convListEl.innerHTML = '<div class="muted small">' + esc(UI_TEXT[getUiLang()].noSaved) + '</div>';
+            return;
+          }
+          for (const row of rows) {
+            const id = (row.id || '').toString();
+            const title = esc((row.title || 'Chat').toString());
+            const ts = row.updated_ts != null ? Number(row.updated_ts) : 0;
+            const tstr = ts ? new Date(ts).toLocaleString() : '';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'convItem' + (activeConversationId && id.toLowerCase() === activeConversationId.toLowerCase() ? ' active' : '');
+            btn.innerHTML = '<div class="t">' + title + '</div><div class="d">' + esc(tstr) + '</div>';
+            btn.addEventListener('click', () => void selectConversation(id));
+            convListEl.appendChild(btn);
+          }
+        } catch {
+          convListEl.innerHTML = '<div class="muted small">Could not load chat list.</div>';
+        }
+      }
+
+      async function loadConversationMessages(conversationId, opts) {
+        opts = opts || {};
+        const hydrate = !!opts.hydrateChat;
+        try {
+          const bust = '_=' + Date.now();
+          const data = await fetchJson('/api/conversations/' + encodeURIComponent(conversationId) + '/messages?' + bust);
+          const items = data.items || [];
+          if (hydrate) hydrateChatFromHistory(items);
+        } catch {
+          if (hydrate) hydrateChatFromHistory([]);
+        }
+      }
+
+      async function selectConversation(conversationId) {
+        activeConversationId = conversationId;
+        convPanelHint.textContent = UI_TEXT[getUiLang()].activePrefix + (conversationId || '').slice(0, 8) + '…';
+        await loadConversationMessages(conversationId, { hydrateChat: true });
+        await refreshConversationList();
+      }
+
+      function startNewConversation() {
+        clearChatUi();
+        activeConversationId = null;
+        convPanelHint.textContent = UI_TEXT[getUiLang()].newThread;
+        void refreshConversationList();
+      }
+
+      function applyReadingFromDetail(data, suttaidForMeta) {
+        readingEmptyEl.style.display = 'none';
+        readingBodyEl.style.display = 'block';
+        const sid = (suttaidForMeta || (data.suttaid || '')).toString().trim();
+        const cid = (data.commentary_id || '').toString().trim();
+        const scUrl = (data.sc_url || '').toString().trim();
+        const scId = (data.sc_id || '').toString().trim();
+        const scSutta = (data.sc_sutta || '').toString();
+        // Keep the last-loaded reference detail so the audio player can prefer per-item mappings
+        // stored directly in an*.json (single source of truth).
+        try { window.__lastRefDetail = data; } catch (e) {}
+        selectedId = sid;
+        _activeCommentaryId = cid || '';
+        setCommAudioStatus('');
+        _syncCommAudioButtons('idle');
+        const sName = data.sutta_name || (typeof getSuttaName === 'function' ? getSuttaName(sid) : '') || '';
+        const namePart = sName ? (' (' + sName + ')') : '';
+        readingMetaEl.textContent = cid ? ('suttaid: ' + sid + namePart + ' · commentary_id: ' + cid) : ('suttaid: ' + sid + namePart);
+        suttaRaw = data.sutta != null ? String(data.sutta) : '';
+        renderSuttaReading(suttaTextEl, suttaRaw);
+        const commRaw = (data.commentry != null && String(data.commentry).trim()) ? data.commentry : '(no commentary)';
+        try { commTextEl.setAttribute('data-raw', String(commRaw)); } catch (e) {}
+        commTextEl.textContent = commRaw;
+        const ch = data.chain != null ? data.chain : null;
+        const hasChain = ch && typeof ch === 'object' && (Array.isArray(ch.items) ? ch.items.length > 0 : Object.keys(ch).length > 0);
+        // #region agent log
+        __agentDbg('H2', 'an1_app.py:inline_js:applyReadingFromDetail', 'Applied reference detail', {
+          sid: sid,
+          cid: cid,
+          suttaLen: suttaRaw ? String(suttaRaw).length : 0,
+          commLen: commRaw ? String(commRaw).length : 0,
+          commTail: commRaw ? String(commRaw).slice(-80) : '',
+          chainType: ch === null ? 'null' : typeof ch,
+          chainKeys: (ch && typeof ch === 'object' && !Array.isArray(ch)) ? Object.keys(ch).slice(0, 12) : [],
+          chainItemsLen: (ch && typeof ch === 'object' && Array.isArray(ch.items)) ? ch.items.length : null,
+          hasChain: !!hasChain,
+          refModeRowDisplay: refModeRow ? refModeRow.style.display : null,
+        });
+        // #endregion agent log
+        // Always show Sutta/Links tabs once a reference is loaded.
+        // If there is no chain, Links will show "(no chain for this discourse)".
+        if (refModeRow) refModeRow.style.display = 'flex';
+        renderChainVisual(hasChain ? ch : null);
+        renderReferenceLinks(sid, cid, scUrl, scId, scSutta);
+        setRefMode(getRefMode());
+
+        // If a click requested a jump/highlight, attempt it now that the reference is rendered.
+        void Promise.resolve().then(() => {
+          let jumpSuccess = false;
+          let pjKind = '';
+          if (_pendingRefJump && _pendingRefJump.ref) {
+            const pj = _pendingRefJump;
+            pjKind = pj.kind;
+            _pendingRefJump = null;
+            // Ensure we're on the relevant panel.
+            setRefMode(pj.kind === 'commentary' ? 'sutta' : getRefMode());
+            jumpSuccess = _tryJumpAndHighlight(pj.kind, pj.ref);
+          }
+          
+          const query = qEl ? qEl.value : '';
+          const keywords = getQueryKeywords(query);
+          if (keywords.length > 0) {
+            if (jumpSuccess) {
+              if (pjKind === 'commentary') {
+                highlightKeywords(suttaTextEl, keywords);
+              } else {
+                highlightKeywords(commTextEl, keywords);
+              }
+            } else {
+              highlightKeywords(suttaTextEl, keywords);
+              highlightKeywords(commTextEl, keywords);
+            }
+          }
+        });
+      }
+
+      async function openReadingFromCitation(kind, ref) {
+        const r = (ref || '').trim();
+        if (!r) return;
+        void postPedagogy('citation_open', { kind: kind, ref: r });
+        // #region agent log
+        __agentDbg('H3', 'an1_app.py:inline_js:openReadingFromCitation', 'Open reference from citation', { kind: kind, ref: r });
+        // #endregion agent log
+        suttaRaw = '';
+        lastSuttaParagraphMeta = null;
+        _pendingRefJump = { kind: (kind === 'commentary' ? 'commentary' : 'sutta'), ref: r };
+        suttaTextEl.classList.remove('prose');
+        suttaTextEl.textContent = '';
+        commTextEl.textContent = '';
+        try {
+          let data;
+          if (kind === 'commentary') {
+            data = await fetchJson('/api/item_by_commentary_id/' + encodeURIComponent(r));
+          } else {
+            data = await fetchJson('/api/item/' + encodeURIComponent(r));
+          }
+          const sidMeta = (data.suttaid || '').toString().trim() || normalizeSuttaCiteRef(r);
+          applyReadingFromDetail(data, sidMeta);
+        } catch (e) {
+          // #region agent log
+          __agentDbg('H4', 'an1_app.py:inline_js:openReadingFromCitation', 'Open reference failed', {
+            kind: kind,
+            ref: r,
+            error: (e && e.message) ? String(e.message) : String(e),
+          });
+          // #endregion agent log
+          readingEmptyEl.style.display = 'none';
+          readingBodyEl.style.display = 'block';
+          suttaRaw = '';
+          lastSuttaParagraphMeta = null;
+          suttaTextEl.classList.remove('prose');
+          const msg = (e && e.message) ? String(e.message) : String(e);
+          suttaTextEl.textContent =
+            'Could not load this citation.\n\n' +
+            'Citation: ' + r + '\n' +
+            (msg ? ('Error: ' + msg) : '') +
+            '\n\nTip: this usually means the citation id does not exist in your local corpus; ask again and request an (AN x.y.z) id exactly as shown in the dataset.';
+          commTextEl.textContent = '';
+          renderChainVisual(null);
+        }
+      }
+
+      const rebuildAn1El = document.getElementById('rebuildAn1');
+      const rebuildAn2El = document.getElementById('rebuildAn2');
+      const rebuildAn3El = document.getElementById('rebuildAn3');
+
+      async function rebuild() {
+        if (!rebuildBtn) return;
+        const selected = [];
+        if (rebuildAn1El && rebuildAn1El.checked) selected.push('an1');
+        if (rebuildAn2El && rebuildAn2El.checked) selected.push('an2');
+        if (rebuildAn3El && rebuildAn3El.checked) selected.push('an3');
+        if (!selected.length) {
+          setChatStatus('Pick at least one book to rebuild (AN1/AN2/AN3).');
+          return;
+        }
+
+        rebuildBtn.disabled = true;
+        if (rebuildAn1El) rebuildAn1El.disabled = true;
+        if (rebuildAn2El) rebuildAn2El.disabled = true;
+        if (rebuildAn3El) rebuildAn3El.disabled = true;
+
+        try {
+          let lastCount = null;
+          for (const b of selected) {
+            setChatStatus('Rebuilding ' + b.toUpperCase() + '…');
+            const data = await fetchJson('/api/build?book=' + encodeURIComponent(b), { method: 'POST' });
+            if (data && typeof data.collection_count === 'number') lastCount = data.collection_count;
+          }
+          const suffix = lastCount != null ? (' · collection_count=' + lastCount) : '';
+          setChatStatus('Index rebuilt: ' + selected.map(x => x.toUpperCase()).join(', ') + suffix);
+        } catch (e) {
+          setChatStatus('Rebuild error: ' + (e?.message || e));
+        }
+
+        await refreshIndexStatus();
+        rebuildBtn.disabled = false;
+        if (rebuildAn1El) rebuildAn1El.disabled = false;
+        if (rebuildAn2El) rebuildAn2El.disabled = false;
+        if (rebuildAn3El) rebuildAn3El.disabled = false;
+      }
+
+      async function ask() {
+        if (!qEl) return;
+        const question = (qEl.value || '').trim();
+        if (!question) return;
+        await askWithQuestion(question, { fromInput: true });
+      }
+
+      async function askWithQuestion(question, opts) {
+        opts = opts || {};
+        const fromInput = !!opts.fromInput;
+        if (!question || askBusy) return;
+        if (fromInput && !qEl) return;
+        if (fromInput) primeGongAudioFromUserGesture();
+        askAbort = new AbortController();
+        setComposerBusy(true);
+        quotesEl.innerHTML = '';
+        setChatStatus('Searching…');
+        if (fromInput) {
+          appendMsg('user', question);
+          qEl.value = '';
+          resizeComposer();
+        }
+        lastUserQuestion = question;
+        const t0 = performance.now();
+        try {
+          const useLlm = getUseLlm();
+          const lang = getUiLang();
+          // #region agent log
+          __agentDbg('H6', 'an1_app.py:inline_js:askWithQuestion', 'Sending /api/query', {
+            body: { question: question, book: 'all', use_llm: useLlm, k: 8, lang: lang },
+          });
+          // #endregion agent log
+          let data = null;
+          let streamed = false;
+          const streamEnabled = true;
+          if (streamEnabled) {
+            try {
+              streamed = true;
+              const res = await fetch('/api/query_stream', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question, book: 'all', use_llm: useLlm, k: 8, lang: lang }),
+                signal: askAbort.signal,
+              });
+              if (!res.ok || !res.body) throw new Error('Stream failed: ' + res.status);
+              const reader = res.body.getReader();
+              const decoder = new TextDecoder();
+              let buf = '';
+              let streamedAnswer = '';
+              setChatStatus(UI_TEXT[lang].loadingStream);
+              appendMsg('asst', '', { question, sources: [], latency_ms: 0 });
+              let lastMsgNode = chatLogEl.lastElementChild;
+              while (true) {
+                const { value, done } = await reader.read();
+                if (done) break;
+                buf += decoder.decode(value, { stream: true });
+                const parts = buf.split('\n\n');
+                buf = parts.pop() || '';
+                for (const part of parts) {
+                  const lines = part.split('\n');
+                  let event = 'message';
+                  let payload = '';
+                  for (const line of lines) {
+                    if (line.startsWith('event:')) event = line.slice(6).trim();
+                    if (line.startsWith('data:')) payload += line.slice(5).trim();
+                  }
+                  if (event === 'delta') {
+                    try {
+                      const obj = JSON.parse(payload || '{}');
+                      streamedAnswer += String(obj.text || '');
+                      if (lastMsgNode) {
+                        const bodyEl = lastMsgNode.querySelector('.body');
+                        if (bodyEl) bodyEl.innerHTML = renderChatMarkdown(streamedAnswer);
+                      }
+                    } catch (e) {}
+                  } else if (event === 'done') {
+                    try {
+                      data = JSON.parse(payload || '{}');
+                    } catch (e) {}
+                  } else if (event === 'error') {
+                    const obj = JSON.parse(payload || '{}');
+                    throw new Error(obj.error || 'Stream error');
+                  }
+                }
+              }
+              if (!data) {
+                data = { chunks: [], answer: streamedAnswer, used_llm: useLlm };
+              }
+            } catch (streamErr) {
+              streamed = false;
+              data = await fetchJson('/api/query', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question, book: 'all', use_llm: useLlm, k: 8, lang: lang }),
+                signal: askAbort.signal,
+              });
+            }
+          } else {
+            data = await fetchJson('/api/query', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ question, book: 'all', use_llm: useLlm, k: 8, lang: lang }),
+              signal: askAbort.signal,
+            });
+          }
+          const latencyMs = Math.round(performance.now() - t0);
+          setChatStatus((streamed ? 'Streamed' : 'Done') + ' · ' + latencyMs + ' ms');
+          const chunks = data.chunks || [];
+          _lastQueryChunks = Array.isArray(chunks) ? chunks : [];
+          const sidKinds = [];
+          for (const c of chunks) {
+            const sid = (c.suttaid || '').toString().trim();
+            const kind = (c.kind || '').toString().trim() || 'unknown';
+            const cid = (c.commentary_id || '').toString().trim();
+            if (!sid) continue;
+            const key = sid + ':' + kind + (cid ? ':' + cid : '');
+            if (!sidKinds.includes(key)) sidKinds.push(key);
+          }
+          const rawAnswer = data.answer != null ? String(data.answer) : '';
+          const answerTrim = rawAnswer.trim();
+          let answerText = answerTrim;
+          if (!answerText) {
+            // Retrieval-only mode: synthesize a readable summary from top chunks.
+            const top = (chunks || []).slice(0, 6);
+            if (top.length) {
+              const lines = [
+                'Retrieval results (no LLM):',
+                '',
+              ];
+              for (const c of top) {
+                const sid = (c.suttaid || '').toString().trim();
+                const cid = (c.commentary_id || '').toString().trim();
+                const kind = ((c.kind || '').toString().trim() || 'unknown').toLowerCase();
+                if (kind === 'chain') continue; // CHAIN is Reference-only UI metadata, never a chat chunk.
+                const numsFrom = (s) => {
+                  const m = String(s || '').match(/(\d+(?:\.\d+)*)/);
+                  return m ? m[1] : '';
+                };
+                const sidNums = numsFrom(sid);
+                const cidNums = numsFrom(cid);
+                // Ensure citations include the "AN"/"cAN" prefix so they become clickable links
+                // via citeifyOutsideFences() even when retrieval-only synthesizes the answer.
+                const cite = kind === 'commentary'
+                  ? ('cAN ' + (cidNums || sidNums || '').trim())
+                  : ('AN ' + (sidNums || '').trim());
+                const snippet = (c.text || '').toString().replace(/\s+/g, ' ').trim().slice(0, 220);
+                lines.push('- ' + snippet + (cite ? (' (' + cite + ')') : ''));
+              }
+              answerText = lines.join('\\n');
+            } else {
+              answerText = '(no answer)';
+            }
+          }
+          // #region agent log
+          __agentDbg('H8', 'an1_app.py:inline_js:askWithQuestion', 'Render answer fallback', {
+            hadServerAnswer: !!answerTrim,
+            chunks: (chunks || []).length,
+            answerLen: answerText.length,
+          });
+          // #endregion agent log
+          if (streamed) {
+            // Update the existing streamed message with final metadata
+            const lastMsgNode = chatLogEl.lastElementChild;
+            if (lastMsgNode && lastMsgNode.classList.contains('asst')) {
+              const footer = lastMsgNode.querySelector('.msgFooter');
+              if (footer) {
+                const latEl = footer.querySelector('.muted.small');
+                if (latEl) latEl.textContent = latencyMs + ' ms';
+              }
+            }
+          } else {
+            appendMsg('asst', answerText, { question, sources: sidKinds, latency_ms: latencyMs });
+          }
+
+          // Stroke gong after a short delay to ensure rendering is visible
+          setTimeout(() => { playPing(); }, 150);
+          const worthSaving = answerText.trim().length > 0 && answerText.trim() !== '(no answer)';
+          if (worthSaving) {
+            try {
+              let cid = activeConversationId;
+              if (!cid) {
+                const cdata = await fetchJson('/api/conversations', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ title: '' }),
+                });
+                cid = cdata.id;
+                activeConversationId = cid;
+                convPanelHint.textContent = 'New thread';
+              }
+              await fetchJson('/api/conversations/' + encodeURIComponent(cid) + '/messages', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question, answer: answerText.trim(), latency_ms: latencyMs }),
+              });
+              await refreshConversationList();
+              void postPedagogy('query_turn', {
+                conversation_id: cid,
+                latency_ms: latencyMs,
+                q_len: question.length,
+                a_len: answerText.trim().length,
+              });
+            } catch (e) {
+              /* persistence optional */
+            }
+          }
+          quotesEl.innerHTML = '';
+        } catch (e) {
+          // #region agent log
+          __agentDbg('H7', 'an1_app.py:inline_js:askWithQuestion', 'Request failed', {
+            error: (e && e.message) ? String(e.message) : String(e),
+          });
+          // #endregion agent log
+          const latencyMs = Math.round(performance.now() - t0);
+          const aborted = e && (e.name === 'AbortError' || String(e.message || '').toLowerCase().includes('abort'));
+          if (aborted) {
+            setChatStatus('Cancelled');
+            if (fromInput) {
+              removeLastUserMessage();
+              qEl.value = question;
+              resizeComposer();
+            }
+          } else {
+            if (isLikelyOllamaDown(e)) {
+              setChatStatus('Ollama not running (LLM unavailable).');
+              showOllamaModal((e && e.message) ? String(e.message) : String(e));
+              return;
+            }
+            setChatStatus('Error after ' + latencyMs + ' ms: ' + (e && e.message ? e.message : e));
+            appendMsg('asst', '**Request failed**\\n\\n' + (e && e.message ? e.message : String(e)), {
+              error: true,
+              question,
+              retryQuestion: question,
+              latency_ms: latencyMs,
+            });
+          }
+        } finally {
+          askAbort = null;
+          setComposerBusy(false);
+        }
+      }
+
+      async function regenerateLast() {
+        if (!lastUserQuestion || askBusy) return;
+        await askWithQuestion(lastUserQuestion, { fromInput: false });
+      }
+
+      if (rebuildBtn) rebuildBtn.addEventListener('click', rebuild);
+      if (askBtn) askBtn.addEventListener('click', ask);
+      window.__damaAsk = ask;
+      if (stopAskBtn) {
+        stopAskBtn.addEventListener('click', () => {
+          if (askAbort) askAbort.abort();
+        });
+      }
+      if (regenBtn) regenBtn.addEventListener('click', () => void regenerateLast());
+      if (qEl) {
+        qEl.addEventListener('input', () => resizeComposer());
+        qEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            ask();
+          }
+        });
+      }
+      if (uiLangEl) {
+        uiLangEl.addEventListener('change', () => setUiLang(uiLangEl.value));
+      }
+      if (shareConvBtn) {
+        shareConvBtn.addEventListener('click', () => void shareCurrentConversation());
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          void refreshConversationList();
+        }
+      });
+
+      newConvBtn.addEventListener('click', () => startNewConversation());
+
+      chatLogEl.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.cite-open');
+        if (!btn || !chatLogEl.contains(btn)) return;
+        const kind = (btn.getAttribute('data-kind') || 'sutta').toString();
+        const ref = (btn.getAttribute('data-ref') || '').toString();
+        if (!ref) return;
+        ev.preventDefault();
+        void openReadingFromCitation(kind, ref);
+      });
+
+      async function playMappedCommentaryAudio() {
+        const key = String(_activeCommentaryId || '').trim();
+        if (!key) {
+          setCommAudioStatus('No commentary id loaded.');
+          return;
+        }
+
+        // Prefer audio mapping embedded in the current reference (from an*.json),
+        // and fall back to aud/audio_map.json for legacy mappings.
+        let file = '';
+        let startS = NaN;
+        let endS = NaN;
+        try {
+          const d = window.__lastRefDetail;
+          if (d && typeof d === 'object') {
+            const af = String(d.aud_file || '').trim();
+            const as = Number(d.aud_start_s);
+            const ae = Number(d.aud_end_s);
+            if (af && Number.isFinite(as) && Number.isFinite(ae)) {
+              file = af;
+              startS = as;
+              endS = ae;
+            }
+          }
+        } catch (e) {}
+        if (!file) {
+          const map = await loadAudioMapOnce();
+          const row = map ? map[key] : null;
+          if (!row || typeof row !== 'object') {
+            setCommAudioStatus('No audio boundary mapped for ' + key + ' yet.');
+            return;
+          }
+          file = String(row.file || '').trim();
+          startS = Number(row.start_s);
+          endS = Number(row.end_s);
+        }
+        if (!file || !Number.isFinite(startS) || !Number.isFinite(endS) || endS <= startS) {
+          setCommAudioStatus('Invalid audio mapping for ' + key + '.');
+          return;
+        }
+
+        if (!_commAudio) {
+          _commAudio = new Audio();
+          _commAudio.preload = 'auto';
+          _commAudio.addEventListener('play', () => _syncCommAudioButtons('playing'));
+          _commAudio.addEventListener('pause', () => {
+            if (_commAudioSeg) _syncCommAudioButtons('paused');
+          });
+          _commAudio.addEventListener('ended', () => _syncCommAudioButtons('idle'));
+        }
+        // Sync volume from the always-visible slider.
+        try {
+          if (commAudioVolEl) {
+            const v = Number(commAudioVolEl.value);
+            if (Number.isFinite(v)) _commAudio.volume = Math.min(Math.max(v, 0), 1);
+          }
+        } catch (e) {}
+
+        // Audio files live in private GCS. Request a short-lived signed URL from the backend.
+        // Fallback to local /aud/<file> only if signing fails (useful for fully-offline dev).
+        let src = '';
+        try {
+          const resp = await fetchJson('/api/audio_url?file=' + encodeURIComponent(file), { method: 'GET' });
+          if (resp && typeof resp === 'object' && typeof resp.url === 'string' && resp.url.trim()) {
+            src = resp.url.trim();
+          }
+        } catch (e) {}
+        if (!src) {
+          src = '/aud/' + encodeURIComponent(file).replace(/%2F/g, '/');
+        }
+        const mustLoad = !_commAudioSeg || _commAudioSeg.key !== key || _commAudioSeg.file !== file;
+        _commAudioSeg = { key, file, start_s: startS, end_s: endS };
+
+        setCommAudioStatus('Loading audio…');
+        _installBoundaryEnforcer();
+        _syncCommAudioUi();
+
+        if (mustLoad) {
+          try {
+            _commAudio.pause();
+          } catch (e) {}
+          _commAudio.src = src;
+        }
+
+        const seekAndPlay = async () => {
+          try {
+            _commAudio.currentTime = Math.max(0, startS);
+          } catch (e) {}
+          try {
+            await _commAudio.play();
+            setCommAudioStatus(key + ' · ' + startS.toFixed(2) + 's → ' + endS.toFixed(2) + 's');
+            _syncCommAudioUi();
+          } catch (e) {
+            setCommAudioStatus('Audio play blocked by browser. Click once anywhere, then try again.');
+          }
+        };
+
+        if (_commAudio.readyState >= 1) {
+          await seekAndPlay();
+        } else {
+          _commAudio.addEventListener('loadedmetadata', () => { void seekAndPlay(); }, { once: true });
+          _commAudio.addEventListener('error', () => {
+            setCommAudioStatus('Failed to load audio file. Check filename in audio_map.json.');
+            _stopCommAudioInternal({ quiet: true });
+          }, { once: true });
+        }
+      }
+
+      if (commAudioPlayBtn) commAudioPlayBtn.addEventListener('click', () => void playMappedCommentaryAudio());
+      if (commAudioPauseBtn) commAudioPauseBtn.addEventListener('click', () => {
+        try { if (_commAudio) _commAudio.pause(); } catch (e) {}
+      });
+      if (commAudioStopBtn) commAudioStopBtn.addEventListener('click', () => {
+        _stopCommAudioInternal({ quiet: false });
+        setCommAudioStatus('Stopped.');
+      });
+
+      // Always-visible controls
+      if (commAudioVolEl) {
+        commAudioVolEl.addEventListener('input', () => {
+          try {
+            if (_commAudio) _commAudio.volume = Math.min(Math.max(Number(commAudioVolEl.value), 0), 1);
+          } catch (e) {}
+        });
+      }
+      if (commAudioSeekEl) {
+        const beginSeek = () => { _commAudioUserSeeking = true; };
+        const endSeek = () => { _commAudioUserSeeking = false; };
+        commAudioSeekEl.addEventListener('pointerdown', beginSeek);
+        commAudioSeekEl.addEventListener('pointerup', endSeek);
+        commAudioSeekEl.addEventListener('pointercancel', endSeek);
+        commAudioSeekEl.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') _commAudioUserSeeking = true;
+        });
+        commAudioSeekEl.addEventListener('keyup', () => { _commAudioUserSeeking = false; });
+        commAudioSeekEl.addEventListener('input', () => {
+          try {
+            if (!_commAudio || !_commAudioSeg) return;
+            const startS = Number(_commAudioSeg.start_s);
+            const endS = Number(_commAudioSeg.end_s);
+            let v = Number(commAudioSeekEl.value);
+            if (!Number.isFinite(v)) return;
+            v = Math.min(Math.max(v, startS), endS);
+            _commAudio.currentTime = v;
+            _syncCommAudioUi();
+          } catch (e) {}
+        });
+      }
+
+      function getProfileName() {
+        try {
+          return (localStorage.getItem(PROFILE_KEY) || '').trim();
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function greetLabelFromAccount() {
+        const acc = window.__damaAccount || {};
+        const dn = (acc.display_name || '').trim();
+        const un = (acc.username || '').trim();
+        const em = (acc.email || '').trim();
+        const fallback = getProfileName();
+        let raw = dn || un || em || fallback || '';
+        if (raw.includes('@')) raw = raw.split('@')[0];
+        return raw.slice(0, 48);
+      }
+
+      function syncProfileGreet() {
+        const n = greetLabelFromAccount();
+        profileGreet.textContent = n ? ('Hello, ' + n) : '';
+      }
+
+      window.__damaSyncGreet = syncProfileGreet;
+
+      async function loadProfileActivity() {
+        const el = document.getElementById('profileActivity');
+        if (!el) return;
+        if (!window.__DAMA_SEND_CREDENTIALS && !window.__DAMA_FIREBASE_REQUIRED) {
+          el.textContent = 'Sign in to see pedagogy activity.';
+          return;
+        }
+        el.textContent = 'Loading…';
+        try {
+          const data = await fetchJson('/api/pedagogy/events?limit=15');
+          const rows = data.events || [];
+          if (!rows.length) {
+            el.textContent = 'No events yet — thumbs and study actions are logged here.';
+            return;
+          }
+          el.innerHTML = rows
+            .map(function (r) {
+              const t = new Date((r.ts || 0) * 1000).toLocaleString();
+              const k = esc(String(r.kind || ''));
+              return (
+                '<div style="margin:4px 0;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:4px">' +
+                esc(t) +
+                ' · <strong>' +
+                k +
+                '</strong></div>'
+              );
+            })
+            .join('');
+        } catch (e) {
+          el.textContent = 'Could not load activity.';
+        }
+      }
+
+      function openProfileModal() {
+        const acc = window.__damaAccount || {};
+        profileNameInput.value =
+          (acc.display_name != null && String(acc.display_name).trim() !== ''
+            ? String(acc.display_name).trim()
+            : '') || getProfileName();
+        void loadProfileActivity();
+        profileBackdrop.classList.add('open');
+        profileNameInput.focus();
+      }
+
+      function closeProfileModal() {
+        profileBackdrop.classList.remove('open');
+      }
+
+      function initProfileChrome() {
+        if (profileHintEl) {
+          if (window.__DAMA_FIREBASE_REQUIRED) {
+            profileHintEl.textContent = 'Display name is stored in your Firebase account (Email/Google).';
+          } else if (window.__DAMA_DIY_AUTH) {
+            profileHintEl.textContent = 'Display name is saved on this server for your local account.';
+          } else {
+            profileHintEl.textContent = 'Display name is stored only in this browser (no account login).';
+          }
+        }
+        syncProfileGreet();
+        profileBtn.addEventListener('click', () => openProfileModal());
+        profileBackdrop.addEventListener('click', (ev) => {
+          if (ev.target === profileBackdrop) closeProfileModal();
+        });
+        profileSave.addEventListener('click', () => {
+          void (async () => {
+            const v = (profileNameInput.value || '').trim().slice(0, 128);
+            try {
+              if (v) localStorage.setItem(PROFILE_KEY, v);
+              else localStorage.removeItem(PROFILE_KEY);
+            } catch (e) {}
+            if (window.__DAMA_DIY_AUTH) {
+              try {
+                await fetchJson('/api/auth/profile', {
+                  method: 'PATCH',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ display_name: v }),
+                });
+                await syncAccountMe();
+              } catch (e) {
+                setChatStatus('Could not save profile: ' + (e && e.message ? e.message : e));
+              }
+            } else if (window.__DAMA_FIREBASE_REQUIRED && window.firebase && firebase.auth().currentUser) {
+              try {
+                await firebase.auth().currentUser.updateProfile({ displayName: v || '' });
+                await syncAccountMe();
+              } catch (e) {
+                setChatStatus('Could not update Firebase profile: ' + (e && e.message ? e.message : e));
+              }
+            } else {
+              window.__damaAccount = Object.assign({}, window.__damaAccount || {}, { display_name: v || null });
+            }
+            syncProfileGreet();
+            closeProfileModal();
+          })();
+        });
+        profileSignOut.addEventListener('click', () => {
+          try {
+            localStorage.removeItem(PROFILE_KEY);
+          } catch (e) {}
+          profileNameInput.value = '';
+          window.__damaAccount = null;
+          syncProfileGreet();
+          closeProfileModal();
+          if (window.__DAMA_DIY_AUTH) {
+            fetch('/api/auth/logout', { method: 'POST', credentials: 'include' })
+              .then(function() { window.location.href = '/landing'; })
+              .catch(function() { window.location.href = '/landing'; });
+            return;
+          }
+          if (window.__DAMA_FIREBASE_REQUIRED && window.firebase) {
+            firebase.auth().signOut().then(function() {
+              window.location.href = '/landing';
+            }).catch(function() {
+              window.location.href = '/landing';
+            });
+            return;
+          }
+          // Open chat mode: just reload to show landing/app page
+          window.location.href = '/landing';
+        });
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape' && profileBackdrop.classList.contains('open')) {
+            ev.preventDefault();
+            closeProfileModal();
+          }
+        });
+      }
+
+      function readPanelClamp(w) {
+        const max = Math.min(Math.floor(window.innerWidth * 0.72), 980);
+        const min = 240;
+        let n = Math.round(Number(w) || 420);
+        if (!Number.isFinite(n)) n = 420;
+        return Math.min(Math.max(n, min), max);
+      }
+
+      function applyReadPanelWidth(px) {
+        const w = readPanelClamp(px);
+        readingCol.style.width = w + 'px';
+        readingCol.style.flex = '0 0 ' + w + 'px';
+        try {
+          localStorage.setItem('an1_read_px', String(w));
+        } catch (e) {}
+      }
+
+      function clearReadPanelCustomWidth() {
+        readingCol.style.width = '';
+        readingCol.style.flex = '';
+        try {
+          localStorage.removeItem('an1_read_px');
+        } catch (e) {}
+      }
+
+      function applyConvCollapsed(collapsed) {
+        convCol.classList.toggle('collapsed', !!collapsed);
+        convToggleBtn.textContent = collapsed ? '»' : '«';
+        convToggleBtn.title = collapsed ? 'Expand past chats' : 'Collapse past chats';
+        try {
+          localStorage.setItem('an1_conv_collapsed', collapsed ? '1' : '0');
+        } catch (e) {}
+      }
+
+      function initLayoutChrome() {
+        let rw = NaN;
+        try {
+          const s = localStorage.getItem('an1_read_px');
+          if (s) rw = parseInt(s, 10);
+        } catch (e) {}
+        if (Number.isFinite(rw) && rw > 0) {
+          applyReadPanelWidth(rw);
+        } else {
+          clearReadPanelCustomWidth();
+        }
+        try {
+          applyConvCollapsed(localStorage.getItem('an1_conv_collapsed') === '1');
+        } catch (e) {}
+
+        convToggleBtn.addEventListener('click', () => {
+          applyConvCollapsed(!convCol.classList.contains('collapsed'));
+        });
+
+        readGrip.addEventListener('mousedown', (e) => {
+          if (window.innerWidth <= 900) return;
+          e.preventDefault();
+          const startX = e.clientX;
+          const startW = readingCol.getBoundingClientRect().width;
+          mainLayout.classList.add('resizing');
+          function onMove(ev) {
+            const dx = ev.clientX - startX;
+            applyReadPanelWidth(startW - dx);
+          }
+          function onUp() {
+            mainLayout.classList.remove('resizing');
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onUp);
+          }
+          document.addEventListener('mousemove', onMove);
+          document.addEventListener('mouseup', onUp);
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth <= 900) return;
+          try {
+            if (!localStorage.getItem('an1_read_px')) return;
+          } catch (e) {
+            return;
+          }
+          applyReadPanelWidth(readingCol.getBoundingClientRect().width);
+        });
+      }
+
+      if (refModeSuttaBtn) refModeSuttaBtn.addEventListener('click', () => setRefMode('sutta'));
+      if (refModeLinksBtn) refModeLinksBtn.addEventListener('click', () => setRefMode('links'));
+      syncUiHints();
+      setRefMode(getRefMode());
+
+      if (ollamaBackdrop) {
+        ollamaBackdrop.addEventListener('click', (ev) => {
+          if (ev.target === ollamaBackdrop) closeOllamaModal();
+        });
+      }
+      if (ollamaCloseBtn) ollamaCloseBtn.addEventListener('click', () => closeOllamaModal());
+      if (ollamaRetryBtn) ollamaRetryBtn.addEventListener('click', () => {
+        closeOllamaModal();
+        setUseLlm(true);
+        if (lastUserQuestion) void askWithQuestion(lastUserQuestion, { fromInput: false });
+      });
+      if (ollamaNoLlmBtn) ollamaNoLlmBtn.addEventListener('click', () => {
+        closeOllamaModal();
+        setUseLlm(false);
+        if (lastUserQuestion) void askWithQuestion(lastUserQuestion, { fromInput: false });
+      });
+
+      initProfileChrome();
+      initLayoutChrome();
+      window.__damaChatBoot = function() { void boot(); };
+      if (!window.__DAMA_FIREBASE_REQUIRED) {
+        window.__damaChatBoot();
+      }
+    </script>
+  </body>
+</html>

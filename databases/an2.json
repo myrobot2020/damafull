@@ -1,0 +1,614 @@
+[
+  {
+    "sutta_id": "2.1.2",
+    "sc_id": "an2.2",
+    "sc_url": "https://suttacentral.net/an2.2/en/sujato",
+    "aud_file": "006_Anguttara Nikaya Book  2A 212 - 239 by Bhante Hye Dhammavuddho Mahathera.mp3",
+    "aud_start_s": 57.46,
+    "aud_end_s": 155.16,
+    "chain": {
+      "items": [
+        "householder struggle",
+        "renunciant struggle"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "struggles"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 5,
+        "commentary": 1,
+        "chain": 4,
+        "boundaries": 5
+      },
+      "total": 22,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.319, sim_commentary=0.172, chain_supported=1/2"
+    },
+    "sc_sutta": "These two endeavors are challenging in the world. What two? The endeavor of laypeople staying in a home to provide robes, almsfood, lodgings, and medicines and supplies for the sick. And the endeavor of those gone forth from the lay life to homelessness to let go of all attachments. These are the two endeavors that are challenging in the world.\n\nThe better of these two endeavors is the effort to let go of all attachments.\n\nSo you should train like this: ‘We shall endeavor to let go of all attachments.’ That’s how you should train.",
+    "sutta": "Monks, these two struggles are hard to undergo in the world. What two? The struggle of householders who live at home to provide clothing, food, lodging, and medicine for the sick. And the struggle of those who have gone forth from home to homelessness to abandon all bases of rebirth.\nOf these two, the latter is greater. Therefore, monks, train yourselves thus: ‘We will undertake the struggle to abandon all bases of rebirth.’",
+    "commentary": "the buddha is saying that the struggle of householders is to provide the necessities for the home and the struggle uh of monks is to renounce the supports of the basis of rebirth and the struggle of monks is the more important sometimes we find a lot of people they go through life struggling one thing after another when they're young a lot of people they struggle to get a good education and after that they want to get a good job after that they want a good marriage partner and after that they want children one thing after another they want then a car and a house and grandchildren later etc and then at the end of it all a lot of people when they're about to die they are very confused they they're very disappointed and then they wonder what life is all about all the things that they wanted they struggle for most of it they have attained and suddenly they find that they have to lose all of it so we keep on coming back again and again to do this kind of struggle but the buddha said the struggle to end the cycle of rebirth is far more important,",
+    "commentary_id": "cAN 2.1.2"
+  },
+  {
+    "sutta_id": "2.1.3",
+    "sc_id": "an2.3",
+    "sc_url": "https://suttacentral.net/an2.3/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "006_Anguttara Nikaya Book  2A 212 - 239 by Bhante Hye Dhammavuddho Mahathera.mp3",
+    "aud_start_s": 146.46,
+    "aud_end_s": 316.46,
+    "chain": {
+      "items": [
+        "doing immoral acts",
+        "omitting moral acts"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "things that burn"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 5,
+        "commentary": 2,
+        "chain": 1,
+        "boundaries": 5
+      },
+      "total": 20,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.263, sim_commentary=0.229, chain_supported=0/2"
+    },
+    "sc_sutta": "3. Mortifying “These two things, mendicants, are mortifying. What two? It’s when someone has done bad things and not done good things, by way of body, speech, and mind. Thinking, ‘I’ve done bad things by way of body, speech, and mind’, they’re mortified. Thinking, ‘I haven’t done good things by way of body, speech, and mind’, they’re mortified. These are the two things that are mortifying.”",
+    "sutta": "2.1.3 monks there are these two things that burn what do herein a certain one has done immoral acts of body he has done immoral acts in speech and thought he has omitted moral acts in body speech and thought he is burned or seared with remorse at the thought i have done wrong in body speech and thought i have left undone the good deeds in body speech and thought and he burns at the thought of it these monks are the two things that burn",
+    "commentary": "so the buddha says if we have done immoral acts immoral karma in body speech and mind or we have omitted to do moral acts moral karma wholesome karma in body speech and thought then our conscience is pregnant so you see and sometimes it's not only that we do something immoral you know even if we fail to do something that we ought to do later it would burn our conscience and we get pricked by it that's why we have to be careful what are the immoral acts for example uh immoral act of body might be killing committing adultery or stealing and immoral acts of a speech might be lying slandering carrying tales so that people quarrel et cetera and then uh immoral act of thought that might be having a hatred for somebody etc now the next two times",
+    "commentary_id": "cAN 2.1.3"
+  },
+  {
+    "sutta_id": "2.1.5",
+    "sc_id": "an2.5",
+    "sc_url": "https://suttacentral.net/an2.5/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "discontent in good states",
+        "not shrinking back from the struggle"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "realizations"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 0,
+        "commentary": 1,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 18,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.304, sim_commentary=0.142, chain_supported=2/2"
+    },
+    "sc_sutta": "5. Learned for Myself “Mendicants, I have learned these two things for myself—to never be content with skillful qualities, and to never stop trying. I never stopped trying, thinking: ‘Gladly, let only skin, sinews, and bones remain! Let the flesh and blood waste away in my body! I will not stop trying until I have achieved what is possible by human strength, energy, and vigor.’ It was by diligence that I achieved awakening, and by diligence that I achieved the supreme sanctuary from the yoke. If you too never stop trying, thinking: ‘Gladly, let only skin, sinews, and bones remain! Let the flesh and blood waste away in my body! I will not stop trying until I have achieved what is possible by human strength, energy, and vigor.’ You will soon realize the supreme culmination of the spiritual path in this very life. You will live having achieved with your own insight the goal for which gentlemen rightly go forth from the lay life to homelessness. So you should train like this: ‘We will never stop trying, thinking: “Gladly, let only skin, sinews, and bones remain! Let the flesh and blood waste away in my body! I will not stop trying until I have achieved what is possible by human strength, energy, and vigor.”’ That’s how you should train.”",
+    "sutta": "2.1.5 buddha said two things monks have i realized to be discontented in good states and not to shrink back from the struggle without shrinking back monks i struggle on thus gladly would i have skin and sinews and bones with her and my body's flesh and blood dry up if only i may hold out until i win what may be won by human strength by human energy by human striving by my earnest endeavor monks i won enlightenment i won the unrivaled freedom from the bond and you two monks do not you decline the fight but struggle on saying to yourselves gladly would i have my skin and sinews and bones with my body's flesh and blood dry up if only i may hold out until i win what may be won by human strength by human energy by human striving then you two monks in no long time shall win that goal for which the clansmen rightly leave home for the homeless life even that unrivaled goal of righteous living realizing it for yourselves even in this very life and having reached it you shall abide therein therefore i say unto you monks thus must you train yourselves we will not decline the fight but will struggle on with this thought let skin and sinews and bones wither etc etc that is how you must train yourselves monks that's the end of the suta",
+    "commentary": "there's a suta in the majima nikayam i think number 12 where the buddha described the struggle that he underwent the six years the various types of suffering he underwent and it was quite moving to read the way the buddha struggled and the buddha said that nobody in the past could have suffered more than him on the spiritual path and in the future the buddha said nobody also could possibly suffer more than him on the spiritual path at the very most it could only equal the amount of suffering he went through so you see that our teacher is somebody who exerted himself and the buddha that's why i also encourage us to put in a lot of effort and how much effort we put in would determine how much we get out of the spiritual path and basically yeah it is concerned with letting go letting go the spiritual path is concerned with letting go of the ego letting go with our likes and dislikes our opinions and etc and anything to do with the ego that's why it's very important to always observe our mind a person is a meditator and should always be observing his mind see the ego working the next is",
+    "commentary_id": "cAN 2.1.5"
+  },
+  {
+    "sutta_id": "2.1.6",
+    "sc_id": "an2.6",
+    "sc_url": "https://suttacentral.net/an2.6/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "006_Anguttara Nikaya Book  2A 212 - 239 by Bhante Hye Dhammavuddho Mahathera.mp3",
+    "aud_start_s": 455.16,
+    "aud_end_s": 625.16,
+    "chain": {
+      "items": [
+        "looking with satisfaction on fetters",
+        "looking with disgust on fetters"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "attitudes"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 5,
+        "commentary": 1,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 23,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.263, sim_commentary=0.143, chain_supported=2/2"
+    },
+    "sc_sutta": "6. Fetters “There are, mendicants, these two things. What two? Seeing things that tighten the fetters as gratifying, and seeing things that tighten the fetters as boring. When you keep seeing things that tighten the fetters as gratifying, you don’t give up greed, hate, and delusion. When these are not given up, you’re not freed from rebirth, old age, and death, from sorrow, lamentation, pain, sadness, and distress. You’re not freed from suffering, I say. When you keep seeing things that tighten the fetters as boring, you give up greed, hate, and delusion. When these are given up, you’re freed from rebirth, old age, and death, from sorrow, lamentation, pain, sadness, and distress. You’re freed from suffering, I say. These are the two things.”",
+    "sutta": "2.1.6 buddha said monks there are these two things what two looking with satisfaction on things which are letters that bind to rebirth and looking with disgust thereon monks he who dwells looking with satisfaction on things that bind like fetters abandons not greed abandons not hatred abandons not delusion he who abandons not these is not released from rebirth from old age from sickness from death sorrow and grief woe lamentation and despair he is not released from dukkha ill i say but monks he who dwells looking with disgust on things which are fetters that bind abandons green hatred and delusion abandoning these he's released from old age and decay et cetera his release from dukkha declared these monks are the two things that's the end of the suta",
+    "commentary": "so the buddha is saying that there are certain things which are factors like attachments attachments to our relatives attachments to our property our wealth these are the two greatest attachments the dharmapada the buddha said the chains iron chains that bind the person are nothing compared to the bonds that are created from family ties from early ties ties of close family ties of our property etc those are real bonds so uh a person who is not learned in the dhamma those things that are better to to that person that means those things uh uh are things that bind him to the wheel of samsara he looks with satisfaction on them he's very happy and satisfied that he's got a big house a lot of money in the bank uh he's got uh very beautiful children uh very loving husband very loving wife etc and those things and that to a worldly person are things that give him joy and happiness are those very things that binders to samsara that is why it is very difficult to walk the path the spiritual path most people um those they want to enjoy those things now because it's very normal for for uh uh uh worldly people for normal human beings to enjoy things like like that having a loving husband loving wife loving children etc and they get a lot of joy and satisfaction enjoying good music a nice tv set what the astro tv and those are the very things that bring us back to rebirth so the buddha says if we have the wisdom of the dhamma from listening to the dhamma then we know that these are the things that bring us back to rebirth that's why the buddha says in the dharmapada that the worldly part is in one direction path is in the opposite direction uh it's uh some people they they they they think they want to get the best of both worlds they want to put one foot in one boat and one foot in the other boat and it's very difficult to do then if you make any progress after some time you realize that you really want to cultivate you have to renounce if you don't renounce it it's very difficult to practice",
+    "commentary_id": "cAN 2.1.6"
+  },
+  {
+    "sutta_id": "2.1.9",
+    "sc_id": "an2.9",
+    "sc_url": "https://suttacentral.net/an2.9/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "006_Anguttara Nikaya Book  2A 212 - 239 by Bhante Hye Dhammavuddho Mahathera.mp3",
+    "aud_start_s": 701.16,
+    "aud_end_s": 871.16,
+    "chain": {
+      "items": [
+        "conscience",
+        "remorse"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "bright states"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 5,
+        "commentary": 1,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 23,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.256, sim_commentary=0.180, chain_supported=2/2"
+    },
+    "sc_sutta": "9. Conduct “These two bright things, mendicants, protect the world. What two? Conscience and prudence. If these two bright things did not protect the world, there would be no recognition of the status of mother, aunts, or wives and partners of tutors and respected people. The world would become dissolute, like goats and sheep, chickens and pigs, and hounds and jackals. But because the two bright things protect the world, there is recognition of the status of mother, aunts, and wives and partners of tutors and respected people.”",
+    "sutta": "2.1.9 the buddha said monks these two bright states protect the world what two sense of shame and fear of blame hiri o tapala which probably can be better translated as conscience and remorse and then buddha continues monks if these two states did not protect the world then there would be seen no mother or mother sister no uncles wife nor teachers wife nor wife of honorable men but the world would come to confusion promiscuity such as exists among goats and sheep fowls and swine dogs and jackals but monks since these two bright states do protect the world therefore there are seen mothers and mothers sisters uncles and uncles wife teachers wife etc that's the end of the sutta",
+    "commentary": "so the buddha is saying that because we have a sense of conscience and remorse conscious meaning like the fear to do something wrong and remorse meaning that to grieve to to feel remorse over some wrong that you have done people without a sense of remorse they do something wrong and they don't feel the conscience breaking them maybe their conscience does break them but they just keep on doing doing the the wrong things until i can say it doesn't pain them anymore so so a person with remorse and conscience he would not do things that animals do talking here about promiscuity you see animals they don't recognize a mother and and son or daughter etc they just uh very promiscuous so human beings don't do that but sometimes you find human some human beings do that especially nowadays and you read in the papers there's a lot of cases of incest etc so if we behave like animals then it's very likely and then next time we come back to rebirth we'll be have a animal rebirth if we behave like deva stands very likely that we will have rebirth in the deva realm",
+    "commentary_id": "cAN 2.1.9"
+  },
+  {
+    "sutta_id": "2.2.5",
+    "sc_id": "an2.15",
+    "sc_url": "https://suttacentral.net/an2.15/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "006_Anguttara Nikaya Book  2A 212 - 239 by Bhante Hye Dhammavuddho Mahathera.mp3",
+    "aud_start_s": 961.34,
+    "aud_end_s": 1132.34,
+    "chain": {
+      "items": [
+        "offending monk examines himself",
+        "reproving monk examines himself"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "self-examinations"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 5,
+        "commentary": 1,
+        "chain": 1,
+        "boundaries": 5
+      },
+      "total": 19,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.224, sim_commentary=0.175, chain_supported=0/2"
+    },
+    "sc_sutta": "15 “Mendicants, in a disciplinary issue, if neither the offending mendicant nor the accusing mendicant carefully checks themselves, you can expect that issue will lead to lasting acrimony and enmity, and the mendicants won’t live comfortably. But in a disciplinary issue, if both the offending mendicant and the accusing mendicant carefully check themselves, you can expect that issue won’t lead to lasting acrimony and enmity, and the mendicants will live comfortably. And how, mendicants, does an offending mendicant carefully check themselves? An offending mendicant reflects: ‘I have committed a certain unskillful offense with the body. That mendicant saw me do this. If I hadn’t committed that offense, they wouldn’t have seen me. But since I did commit that offense, they did see me. When they saw me, they were upset, and they voiced their unhappiness to me. Then I also got upset, so I told others. So the mistake is mine alone, like someone who owes customs duty on their goods.’ That’s how, mendicants, an offending mendicant carefully checks themselves. And how, mendicants, does an accusing mendicant carefully check themselves? An accusing mendicant reflects: ‘This mendicant has committed a certain unskillful offense with the body. I saw them do that. If they hadn’t committed that offense, I wouldn’t have seen them. But since they did commit that offense, I did see them. When I saw them, I was upset, and I voiced my unhappiness to them. Then they also got upset, so they told others. So the mistake is mine alone, like someone who owes customs duty on their goods.’ That’s how, mendicants, an accusing mendicant carefully checks themselves. In a disciplinary issue, if neither the offending mendicant nor the accusing mendicant carefully checks themselves, you can expect that issue will lead to lasting acrimony and enmity, and the mendicants won’t live comfortably. But in a disciplinary issue, if both the offending mendicant and the accusing mendicant carefully checks themselves, you can expect that issue won’t lead to lasting acrimony and enmity, and the mendicants will live comfortably.”",
+    "sutta": "2.2.5 the buddha said monks if in any dispute the offending monk and the reproving monk do not practice strict self-examination it may be expected that it will conduce to protracted bitter contentious strife and the monks will be unable to live at ease but when in any dispute both the offending monk and the reproving monk do practice strict self-examination it may be expected that it will not conduce to protracted bitter contentious strife and that the monks will be able to live at ease and how do the two parties practice strict self-examination hearing the offending monk reflects thus i have fallen into some bodily offense now the other monk saw some particular occasion of bodily offense into which i had fallen had i not so offended he could not have seen it since i so offended he saw it seeing it he was annoyed being annoyed thereat he gave utterance to his annoyance thus rebuked by him in his annoyance i also was annoyed and told others of my annoyance so herein my fault overcame me as in the case of one who has to pay duty on his goods that is how the offending monk practices strict self-examination and how monks does the reproving mung do likewise here in the reproving mung dust reflects this monk has fallen into some bodily offense indeed i saw this monk so falling into offense had he not done so i should not have seen him so doing as he did so i saw him so doing at the sight of this i was displeased there and being displeased i expressed my displeasure to this monk thus annoyed by my expression of annoyance this monk told others of his anoints so herein my fault overcame me as in the case of one who has to pay duty on his goods that is how the reproving monk practices strict self-examination now if both the offending and reproving monk do not practice strict self-examination it may be expected that it will conduce to protracted bitter contentious strife and the monks will be unable to live at ease but if on the contrary they do practice strict self-examination it may be expected that the opposite will happen that's the end of the suta",
+    "commentary": "this suta is more for monks but it is equally applicable to lay people sometimes you find two parties quarreling and the buddha is saying that if we are involved in any quarrel or in any ill feeling with somebody else we have to examine ourselves and be frank and see our faults and if we practice self-examination and admit our our faults then we can apologize or at least even if we don't apologize we don't make matters worse by prolonging the dispute or whatever two",
+    "commentary_id": "cAN 2.2.5"
+  },
+  {
+    "sutta_id": "2.3.9",
+    "sc_id": "an2.30",
+    "sc_url": "https://suttacentral.net/an2.30/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "006_Anguttara Nikaya Book  2A 212 - 239 by Bhante Hye Dhammavuddho Mahathera.mp3",
+    "aud_start_s": 1239.34,
+    "aud_end_s": 1409.34,
+    "chain": {
+      "items": [
+        "pleasant abiding in this life",
+        "compassion for future generations"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "results"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 5,
+        "commentary": 0,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 22,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.218, sim_commentary=0.081, chain_supported=2/2"
+    },
+    "sc_sutta": "30 “Mendicants, I see two reasons to frequent remote lodgings in the wilderness and the forest. What two? Seeing happiness for oneself in this life, and having sympathy for future generations. I see two reasons to frequent remote lodgings in the wilderness and the forest.”",
+    "sutta": "2.3.9 the buddha said monks it is because i observe these two results therein that i am given to dwelling in lonely spots in solitary lodging in the forest what to observing my own pleasant way of living in this very life and feeling compassion for future generations these are the two results that's the end of the sutta",
+    "commentary": "here the buddha is saying that he likes to live in secluded places live alone in the forests or caves etc for two reasons one is um his own uh pleasant way of living that means he has a pleasant abiding for himself because when when a monk stays alone there is nobody to disturb him and he is very free to do what he likes and especially if a monk is good in meditation he can just spend his time in meditation which gives him a lot of bliss and a lot of advanced advantage in the spiritual life because the buddha said that the cultivation of the jhanas will uh give you four advantages uh cultivation of the mind and cultivation of samadhi and concentration give you four advantages namely the four and he also said somewhere i think in the sutra or in the vinaya he says when he lives alone in the forest then he can he feels so free and that even when he wants to answer the calls of nature he doesn't have to look around to see whether anybody is around and the second reason is feeling compassion for future generations this is because of compassion for future generations he is showing the way for monks in other words encouraging monks to stay in secluded places and to cultivate themselves and he also always encourage monks to practice alone stay in secluded places and practice alone but of course not all monks can do it unless you come to that stage where you can live alone if you go and try to live alone when you are not ready it can have a negative effect instead of a positive the other thing i would like to mention here concerning this utah is in the mahayana teachings there is a little bit of contradiction also concerning this one because in the mahayana buddhist precepts one of the minor bodhisattva precepts is that a buddhist is not it's not allowed or forbidden to stay alone in the uh quiet place around near a secluded place he's not allowed according to the bodhisattva precept to stay alone whereas here even the buddha is already enlightened and yet he likes to stay alone and he also encourages his disciples who are not enlightened yet two also dwell alone to cultivate themselves the other person who is famous for staying alone is mahakasapa the very ascetic monk disciple of the buddha now",
+    "commentary_id": "cAN 2.3.9"
+  },
+  {
+    "sutta_id": "2.4.1",
+    "sc_id": "an2.32",
+    "sc_url": "https://suttacentral.net/an2.32/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "ingratitude and forgetfulness",
+        "gratitude and mindfulness of benefits"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "qualities"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 0,
+        "commentary": 1,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 18,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.244, sim_commentary=0.152, chain_supported=2/2"
+    },
+    "sc_sutta": "Numbered Discourses 2.32–41 The Chapter on the Peaceful Mind 32 “Mendicants, I will teach you the level of the untrue person and the level of the true person. Listen and apply your mind well, I will speak.” “Yes, sir,” they replied. The Buddha said this: “What is the level of the untrue person? The untrue person is ungrateful and thankless, for the wicked only know how to be ungrateful and thankless. It is totally the level of an untrue person to be ungrateful and thankless. The true person is grateful and thankful, for the virtuous only know how to be grateful and thankful. It is totally the level of a true person to be grateful and thankful.”",
+    "sutta": "2.4.1 the buddha said monks i will teach you the condition of the unworthy and death of the worthy do you listen to it attend closely and i will speak yes lord replied these monks to the exalted one the exalted one said monks the unworthy man is ungrateful forgetful of benefits this ingratitude this forgetfulness is congenial to mean people it is altogether a feature of unworthy people this ingratitude and forgetfulness of benefits but monks the worthy person is grateful and mindful of benefits done to him this gratitude this mindfulness is congenial to the best people it is altogether a feature of the best people this gratitude and mindfulness of benefits that's the end of the suta",
+    "commentary": "addis is telling us that we should be grateful to those people who have benefited us especially our parents our elders our teachers monks who have taught us etc and we should know that a person who is ungrateful according to the buddha is a mean person especially people like our parents whom we owe a lot and you can see this in the next future the nexuta",
+    "commentary_id": "cAN 2.4.1"
+  },
+  {
+    "sutta_id": "2.4.2",
+    "sc_id": "an2.33",
+    "sc_url": "https://suttacentral.net/an2.33/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "mother",
+        "father"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "persons beyond repayment"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 0,
+        "commentary": 2,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 19,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.273, sim_commentary=0.234, chain_supported=2/2"
+    },
+    "sc_sutta": "33 “Mendicants, I say that these two individuals cannot easily be repaid. What two? Mother and father. You would not have done enough to repay your mother and father even if you were to carry your mother around on one shoulder and your father on the other, and if you lived like this for a hundred years, and if you were to anoint, massage, bathe, and rub them; and even if they were to defecate and urinate right there. Even if you were to establish your mother and father as supreme monarchs of this great earth, abounding in the seven treasures, you would still not have done enough to repay them. Why is that? Parents are very helpful to their children: they raise them, nurture them, and show them the world. But you have done enough, more than enough, to repay them if you encourage, settle, and ground unfaithful parents in faith, unethical parents in ethical conduct, stingy parents in generosity, or ignorant parents in wisdom.”",
+    "sutta": "2.4.2 the buddha said monks one can never repay two persons i declare what to mother and father even if one should carry about his mother on one shoulder and his father on the other and so doing should live a hundred years attain a hundred years and if he should support them anointing them with anguns that is fragrant oil or something eating bathing and rubbing their limbs and they meanwhile should even void their excrements upon him even so could he not repay his parents moreover monks if he should establish his parents in supreme authority in the absolute rule over this mighty earth abounding in the seven treasures not even thus could he repay his parents what is the cause of that monks parents do much for their children they bring them up they nourish them they introduce them to this world moreover monks who sow incites his unbelieving parents settles and establishes them in the faith buso incites his immoral parents settles and establishes them in morality also incites his stingy parents settles and establishes them in liberality who so incites his foolish parents settles and establishes them in wisdom such a one just by so doing does repay does more than repay what is due to his parents that's the end of the sutta",
+    "commentary": "so here the buddha is saying that if we should take care of our parents for 100 years taking good care of them bathing and massaging them etc carrying them about on your shoulder even for 100 years you still cannot pay back the debt of the parents or to your parents because when we are young if all of us try to recall we know on many occasions when we were young and helpless and we were sick many times we could have passed away if not for the great care that our parents uh showered on us especially our mother all of us we know that the mother usually has takes more care of the children personally and then the father that's why in the indian tradition they always talk about mata p2 mother father whereas in the chinese tradition we always say father first and mother and so you see yeah if even if we were to take good care of our parents until they died it's difficult to repay their kindness so you can think of a person who is not feeling to his parents as somebody who does not take care of the parents all right and after the parent has passed away i've seen for myself and somebody who was not very very to the parent and after the parent passed away the remorse is very great you know on that person because the feeling that you have not done what you should have done to somebody whom you owe so much it weighs down heavily on your conscience and the last part the buddha said if we want to repay our parents there are four ways where we can repay them and repay them fully and even more than what is due one is if they do not have faith in the buddha dharma and sangha you bring them to listen to the teachings of the buddha boy you lend them tapes to listen etc and so that they have faith in the buddha dharma and sangha then you have one there is one way you have repaid your parents the second one if they do not know how to keep the precepts they don't know about sila you teach them to keep the five precepts uh that's another way you repay them so that they are established in sila the third way if they are stingy they don't know how to do dhana offerings then you teach them to like to do charity to be generous that's a third way the fourth one if they do not have wisdom and you teach them the dhamma or you get them to listen to cassettes etc of the buddha's teachings so that they understand and then their wisdom grows these are the four ways that any one of them or all of them we can use to pay our parents kindness why are these four ways important because you bring their parents into the right path to the right path by having any one of these four if they are well established in any one of these four things faith in the buddha dharma sangha keeping the sila precepts third one being generous liking to do uh dhana offerings and the fourth one is having wisdom then at least they would not fall into the warfare planes in the next life and if they are well established especially like in wisdom they might never ever fall into the woeful planes again and slowly get out of samsara now the next suta is",
+    "commentary_id": "cAN 2.4.2"
+  },
+  {
+    "sutta_id": "2.4.4",
+    "sc_id": "an2.34",
+    "sc_url": "https://suttacentral.net/an2.34/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "the learner",
+        "the adept"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "worthy recipients"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 1,
+        "audio_segment": 0,
+        "commentary": 1,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 17,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.180, sim_commentary=0.121, chain_supported=2/2"
+    },
+    "sc_sutta": "34 Then a certain brahmin went up to the Buddha, and exchanged greetings with him. When the greetings and polite conversation were over, he sat down to one side and said to the Buddha, “What does the worthy Gotama teach? What does he explain?” “Brahmin, I teach action and inaction.” “But in what way does the worthy Gotama teach action and inaction?” “I teach inaction regarding bad bodily, verbal, and mental conduct, and the many kinds of unskillful things. I teach action regarding good bodily, verbal, and mental conduct, and the many kinds of skillful things. This is the kind of action and inaction that I teach.” “Excellent, worthy Gotama! … From this day forth, may the worthy Gotama remember me as a lay follower who has gone for refuge for life.”",
+    "sutta": "2.4.4 now the house father anatha pindika came to visit the exalted one and saluted him and sat down at one side so seated he said this to the exalted one pray lord how many in the world are worthy of offerings and where should an offering be made then the buddha answered two in the world house father are worthy of offerings the learner and the adept these two are worthy of offerings in the world and here an offering should be made that's the end of the sutta",
+    "commentary": "now this is uh one of the sutasa that we need to comment on otherwise people may have some wrong bias interpretation or extreme interpretations buddha is saying that two types of persons are worthy of offerings and these two types are aryan persons the first one is a learner a learner is what is called aseka seka s-e-k-h-a sikha means one who is training and one who is training is the person who has attained the first path or the first fruit or the second path of the second fruit the third part or the third food and the fourth uh fourth part these are the seven types of persons and the adapter fruit uh person uh and these are these areas are there are eight areas it's not that there are four areas you know there are eight areas later on now we can see some sutas which can prove that um you have eight persons actually yeah not for there are some teachings and some later books like the i think the dharma and commentaries uh we say that when a person attains the park he immediately attains the fruit but later i can show you some sutras where it is not quite solar you can have a person who is on the path and he can be on the path for many years before he attains the fruit so here the buddha is saying that these aryans are worthy of offering and it is partly because of a shooter like this that there are some people they are due to the agreed for married sometimes they only like to make offerings two monks that they think are aryans and they think that other monks are not worthy of offerings and uh this is not the buddha's teachings the buddha has said in some other suta i think that if you make offerings to monks with a selfish motive to get such and such merit then it reduces your merit that's one thing we have to know uh the other thing is uh the buddha has stated in the anguttara nikaya 4.16 that it is the layperson's duty to supply the sangha with the four requisites the four requisites that uh monk needs other four essentials of existence the first one is food the second one is ropes the third one is place to stay and the fourth one is medicine or medical care and the buddha said it is a lay person's duty and to supply monks with these four requisites and if a person don't take care of the sangha then who is the sangha to turn to they might as well this rope and earn their own salary if they people don't support them and another thing is there's another suta where the buddha said in the future i don't have the number of the suta of hand the buddha said in the future there will be monks who wear the yellow robe and they might be corrupt they might not keep the precepts and they might not practice the spiritual path etc even then the buddha said if you make offerings to them still it is meritorious why because if we make offerings to the sangha then it helps to perpetuate the sangha and even if at a certain stage the sangha i do not practice well later there's always a chance that you might get our hands again just like in sri lanka certain countries as sri lanka there was a time when the monks were corrupt and so some people were so disillusioned that some monks they went to burma and went to thailand to reordain and come back and establish a new uh chapter a new set of sangha like for example the nikaya in sri lanka it was started after a monk went over to thailand reordained with the thai sangha and came back he wanted to change the sangha so it is important for lay people to continue to support the sangha so that the sangha can continue if it is cut off then it is forever cut off and the buddha said that it's always more meritorious to offer to the sangha than a single monk that's why we notice in the vinaya the buddha's mother that means the lady who looked after him as a mother is actually his foster mother not because his real mother died very soon after he was born and the foster mother became a nun known as maha pajapati and after she became a nun she decided to make a robe and offer it to the buddha so she came and because of the love for the buddha and the respect she personally offered this rope to the buddha and the buddha out of compassion for her refused to accept the buddha said please offer it to the sangha because the buddha wanted her to have more merit but because of sort of some attachment to the buddha the lover she didn't want to operate to the sangha even though the merit might be less she wanted to give it to the buddha second time she came and offered it to the buddha second time the buddha refused asked her to give it to the sangha third time she came and offered to the buddha third time the buddha refused asked her to give it to the sangha both also had the mutual love for each other one wanted to give it to her to to him personally the other one out of love or her also wanted her to have more merit ask asked to offer to the sangha the other thing is it is stated in the suta that of all the material offerings that a person can give the highest material offering is to make a monastery either to offer the land for a monastery or to help build a monastery for the sangha and the buddha by offering a monastery to the sangha the uh meridena is higher than feeding the buddha and all the arahant disciples all the arahant disciples together feeding them is not so meritorious as offering a monastery for the sangha to live why because by offering a place for the sangha to live then the sangha is perpetuated it continues years and years and years now the other thing is lay people should not discriminate too much between banks the buddha said in one suta that lay people should not be too attached to one particular monk the details are given in that suitable there's no need to mention it here and why because it is very difficult for lay people to distinguish between monks and in the sutas we find even an anagami like the layperson cheetah even though he's an anagami when he invites monks to his house he bows down to them even though they are put jana or whatnot even he's an anagami he bows to the monks because he is bowing up to the particular monk is bound to the sangha the monks represent the sangha uh in the agutar nikaya 4.4 because the buddha says that if you if you treat four persons badly you have wrong conduct towards four persons you create much be married one is to the buddha the second one is to his disciples seven sis among disciples third one is mother the fourth one is father now i come to another suitor \n    \n    2.4 0.6 once the exalted one was staying near savarti at jada grove in anata indica spa now a great number of devas of tranquil mine came to visit the exalted one and on coming to him saluted the exalted one and stood at one side so standing those devas said this to the exalted one lord here in this venables here is this vulnerable sarikuta at east park in the terrace house of megara's mother that means visakha teaching the monks about the person who is fettered inwardly and the person fatted outwardly the company is delighted it were a good thing lord if the exalted one would pay a visit to the vulnerable sarikuta out of compassion for him the exalted one consented by silence then even as a strong man might straighten out his bent arm or draw in his arm stretched out even so did the exalted one vanish from data grove and appear in the presence of the venerable sariputta at east park in the terrace house of megara's mother and the vulnerable sariputta saluted the exalted one and sat down at one side as it's thus said the exalted one said this to the vulnerable sariputta sariputta a great number of divas of tranquil mine came to visit me and he repeated the request that is they asked the buddha to visit then the buddha continue now sarkuta those devas though numbering 10 20 30 40 50 or 60 yet they all stood in a space not greater than that made by the point of a gimlet and that without crowding each other now you may think sariputta surely it was that means in another world that those devas minds must have been trained to this attainment namely that though number 10 20 30 up to 16 yet they all stood in a space no greater than that made by the point of a gimlet and that without crowding each other but that is not how you must regard it sarikuta it was just here sariputta that their mind was trained to this attainment therefore sariputta thus must you train yourself we will become tranquil in senses and tranquil in mind that is how you must train yourself indeed sariputta those who are thus tranquil incense tranquil in mind their bodily action also will be tranquil and the same for speech and thought thus must train yourself we will present to our fellows in their holy life tranquility of speech and tranquility of thought a presence of tranquility that is how you must train yourself those wonders of other views who have not heard this dharma teaching are utterly discomforted that's the end of the suta here in this utah the buddha is saying that these devas are heavenly beings 60 of them are stood in a space no greater than that made by the point of a gimble that means the point of a needle all of them could stand in at the point of a needle such a small space and without crowding each other and the buddha is saying that they did not train their mind uh to do this uh in the heaven world or somewhere it was just here in the human plane so this human plane now you can see here is a very uh very important plane because here we create a lot of karma whereas in the other planes we are reaping the results of our karma mainly if we go to the heavens you find that the devas they enjoy themselves so much and then they're not thinking of cultivating themselves the only thing of enjoying themselves and that is quite natural and you are in such a place and then the beings in the lower plains and the woeful plains they're just reaping the bad fruit at the fruit of the bad karma so they don't create so much new karma as the human plane that's why the human plane which is a very very good plane for us to be because there's a place where we cultivate ourselves so even for this like this if we have strength of mind and then next time when we become devas we might be able to do that now we come to \n    \n    2.5.3 two point five point three buddha said monks there are these two companies what two the distinguished and the ignoble and what monks is the ignoble company here in monks in whatsoever company the mountains are luxurious lacks taking the lead in backsliding shirking the duty of seclusion and make no effort to reach the unattained to win the goal not one to realize the unrealized the generation that that follows comes to fall along with their view that generation also is luxurious lacks taking the lead in backsliding shirking the duty of seclusion and make no effort to reach the unattained to win the goal not one to realize the unrealized this company monks is called the ignoble and what monks is a distinguished company hearing monks in whatsoever company the senior monks are not luxurious not lags not taking the lead in backsliding not shocking the duty of seclusion and they make an effort to reach the unattained to win the goal not one to realize the unrealized the generation that follows them comes to fall along with their view that generation also is not luxurious not lags etc and make an effort to realize the unrealized this company monks is called a distinguished these are the two companies and of these two the distinguished company has the pre-eminence uh these uh the buddha here you see the buddha is talking about companies of monks he's not talking about a single monk because during the buddha's time monks used to group together in big numbers and they would travel from one monastery to another they would not stay long in one place because they're supposed to be homeless and they go from one place to another and so the buddha praised those monks who practice to win the goal of the spiritual life",
+    "commentary_id": "cAN 2.4.4"
+  },
+  {
+    "sutta_id": "2.5.6",
+    "sc_id": "an2.46",
+    "sc_url": "https://suttacentral.net/an2.46/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "company trained in bluster",
+        "company trained in discussion by enquiry"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "companies"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 0,
+        "audio_segment": 0,
+        "commentary": 1,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 16,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.040, sim_commentary=0.143, chain_supported=2/2"
+    },
+    "sc_sutta": "46 “There are, mendicants, these two assemblies. What two? An assembly of the dregs and an assembly of the cream. And what is an assembly of the dregs? An assembly where the mendicants make decisions prejudiced by favoritism, hostility, stupidity, and cowardice. This is called an assembly of the dregs. And what is an assembly of the cream? An assembly where the mendicants make decisions unprejudiced by favoritism, hostility, stupidity, and cowardice. This is called an assembly of the cream. These are the two assemblies. The better of these two assemblies is the assembly of the cream.”",
+    "sutta": "2.5.6 monks there are these two companies what to the company trained in bluster here speaking means speaking empty arrogant words not in discussion by enquiry and the company trained in discussion by enquiry not in speaking empty arrogant words and what monks is the company trained in speaking empty arrogant words not enquiry here in monks in whatsoever company the monks listen not to the discourses uttered by the tata gata discourses profound deep in meaning transcending the world dealing with emptiness when they are recited they lend not a ready ear to them apply not to them a mind bent on understanding consider not that those teachings are something to be learned by heart and mastered but when those discourses made by poets tricked out with fair sounding phrases discourses external to dhamma utterances of disciples when such are recited they listen there to lend a ready ear to them apply to them a mind bent on understanding and consider that those teachings are something to be learned by heart and mastered and when they have mastered that teaching they do not question each other about it do not open up a discussion thus what is this what is the meaning of this and they neither open up the unrevealed nor explain the unexplained nor dispel doubts on diverse doubtful points of dhamma such a company monks is called trained in speaking empty arrogant words not in enquiry and what monks is the company trained in enquiry not trained in speaking empty arrogant words here in monks in whatsoever company the monks listen not to those discourses made by poets freaked out with fair sounding phrases discourses external to dhamma utterances of disciples but listen to those uttered by the tata gata are discourses profound deep in meaning transcending the world dealing with emptiness and having mastered that question each other about it open up discussion thus what is this what is the meaning of this when such open up the unrevealed explain the unexplained and dispel doubts on diverse doubtful points of dhamma such a company is called trained in enquiry not in speaking empty arrogant words these are the two companies and of these two the letter has the preeminence here again the buddha is talking about two companies of monks one is the monks who listen to the discourses of the buddha like the the sutas here like what you all are doing today listen to the buddha's words whereas the second company who listened to the utterances of disciples what are these discourses that are the utterances of disciples utterances of disciples are meant to be the teachings of later monks because the disciples here refers to the among disciples of the buddha the buddha could see that in the future the later manga would write some new books and all that so there are some people instead of studying the buddha's discourses they prefer to study the words of these other monks and the buddha does not encourage that the other thing about this you find is that the buddha encouraged us to discuss and inquire whatever teachings we come across and we should acquire and discuss about it in the mangala suta this is called dhamma sakacha a discussion of dhamma the buddha warned that in the future people would not want to study and master the suta sinha and because people are not interested in the sutas instead of this listening to the sutas they would rather listen to some other teachings then it will cause the disappearance of the sutas it is because the sutras are so important now that's why we take the trouble not to read out these sutas so that people can understand the real teachings of the buddha some people would be surprised to learn that there's no such word as tripitaka or tipitaka spoken by the buddha tipitaka was something that was coined later in the suta we find the buddha only mentions his teachings as dhamma vinaya dhamma other according to the anguttara nikaya the dhamma refers to the sutas sutas of the buddha called dhamma and vinaya are the disciplinary rules for the for the manga so the later books you find like the commentaries and the abhidharma there are certain contradictions if you take the trouble to study the sutas in detail then you will find that there are certain contradictions you know with the abidama with the commentaries it is only the earliest four nikayas that there are no contradictions and these earliest four nikayas accepted by everyone including mahayana including tibetan buddhism and terawada buddhism as being the original words of the buddha and there if we study the four nikayas we find that there are no contradictions in them they are very consistent that is why because these are not controversial books then it is best if you want to study to depend on the four nikayas basically in the diga nikaya number 26 the buddha said be a lamb unto yourselves be a refuge unto yourselves with no other refuge take the dhamma as your lamb take the dhamma as your refuge with no other refuge so the buddha is telling us that we take our dump the dhamma the buddha's teachings to be our master and that's why we we always take refuge with the buddha dhamma and sangha the that means the original teachings of the buddha the buddha his original teachings and those aryan disciples but the trouble is sometimes it's hard to tell which are the aryan disciples so it is uh it was uh decided in the second sangha council about a hundred years after the buddha's passing away that if any monks teach us anything that is consistent with the buddha's teachings then we listen to him if they teach us anything that is inconsistent with the buddha's teachings and that means in the sutas we don't listen to them that was decided 100 years after the buddhas passing away now we come to",
+    "commentary": "so here the buddha is saying that what the buddha saying he is saying here concerns monks is also equally applicable to lay people they mean that if there's any worthy warfare that means there's any quarrel or any dispute we should not get uh emotionally upset you know become emotionally ruffled if we become emotionally ruffled or upset then it will lead that to a long bitter uh strife and whereas if there is uh if you are not too emotionally involved then that quarrel can end in not too long time sometimes uh when people's uh practice mindfulness if they don't have some samadhi then when they become emotionally involved then you find that all the mindfulness has becomes lost they're no more mindful it's difficult to remain mindful when you become emotionally involved and emotionally upset so you have to always uh practice this upeka this equanimity whatever happens in life we try to remain equanimous",
+    "commentary_id": "cAN 2.5.6"
+  },
+  {
+    "sutta_id": "2.10.1",
+    "sc_id": "an2.91",
+    "sc_url": "https://suttacentral.net/an2.91/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "takes up a burden not his own",
+        "shirks a burden that is his"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "fools"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 0,
+        "commentary": 0,
+        "chain": 1,
+        "boundaries": 3
+      },
+      "total": 11,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.233, sim_commentary=0.000, chain_supported=0/2"
+    },
+    "sc_sutta": "91 “There are, mendicants, these two things. What two? Views favoring existence and views favoring nonexistence. These are the two things.”",
+    "sutta": "2.10.1 the buddha said monks there are these two fools what two he who showed us a burden that does not befall him and he who shirks a burden that befalls him these are the two and then",
+    "commentary": "",
+    "commentary_id": "cAN 2.10.1"
+  },
+  {
+    "sutta_id": "2.10.2",
+    "sc_id": "an2.92",
+    "sc_url": "https://suttacentral.net/an2.92/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "takes up the burden that is his",
+        "does not take up what is not his"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "wise ones"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 0,
+        "commentary": 1,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 18,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.233, sim_commentary=0.180, chain_supported=2/2"
+    },
+    "sc_sutta": "92 “There are, mendicants, these two things. What two? Lack of conscience and prudence. These are the two things.”",
+    "sutta": "2.10.2 monks there are these two wise ones what two he who showed us a burden that befalls him and he who takes not up one that does not befall him these are the two",
+    "commentary": "so these two sutas the buddha is saying that the buddha is saying that what is our duty what is our burden we should take it up now what is not our burden we should not take it up so if a person carries a burden that is is not his burden he's a fool or what he should the burden that he should carry here like forever for example towards his family and all that if he does not carry that duty that burden then he is a fool again now we come to",
+    "commentary_id": "cAN 2.10.2"
+  },
+  {
+    "sutta_id": "2.11.2",
+    "sc_id": "an2.110",
+    "sc_url": "https://suttacentral.net/an2.110/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "one first to do a favor",
+        "one grateful for what is done"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "hard-to-find persons"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 0,
+        "commentary": 2,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 19,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.286, sim_commentary=0.270, chain_supported=2/2"
+    },
+    "sc_sutta": "110 “For these two, defilements grow. What two? One who perceives what is unallowable as allowable, and one who perceives what is allowable as unallowable. These are the two whose defilements grow.”",
+    "sutta": "2.11.2 monks these two persons are hard to find in the world what to the one who is first to do a favor and he who is grateful for what is done these are the two persons hard to find in the world or that's the end of the sutta",
+    "commentary": "you see this person who is first to do a favor few people would would want to do a kind deed towards somebody unless uh he owes that person a kind deed for a person to do a favor first means he he he is willing to do without any precondition that kind of person is rare to find and then also a person who is grateful very often we find that we have done something for somebody here and later when we need a favor from him he's forgotten that we have been kind to him before so these are the two persons hard to find now",
+    "commentary_id": "cAN 2.11.2"
+  },
+  {
+    "sutta_id": "2.11.8",
+    "sc_id": "an2.92",
+    "sc_url": "https://suttacentral.net/an2.92/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "another's utterance",
+        "improper attention"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "causes of wrong view"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 0,
+        "commentary": 0,
+        "chain": 4,
+        "boundaries": 5
+      },
+      "total": 16,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.320, sim_commentary=0.000, chain_supported=1/2"
+    },
+    "sc_sutta": "92 “There are, mendicants, these two things. What two? Lack of conscience and prudence. These are the two things.”",
+    "sutta": "2.11.8 monks these two things are causes for the arising of wrong view what two another's utterance and antara consideration yoniso manasikara",
+    "commentary": "",
+    "commentary_id": "cAN 2.11.8"
+  },
+  {
+    "sutta_id": "2.11.9",
+    "sc_id": "an2.99",
+    "sc_url": "https://suttacentral.net/an2.99/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "another's utterance",
+        "proper attention"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "causes of right view"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 2,
+        "audio_segment": 0,
+        "commentary": 1,
+        "chain": 5,
+        "boundaries": 5
+      },
+      "total": 18,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.224, sim_commentary=0.192, chain_supported=2/2"
+    },
+    "sc_sutta": "99 “There are two who are astute. What two? One who doesn’t carry the burden of what has not come to pass, and one who carries the burden of what has come to pass. These are the two who are astute.”",
+    "sutta": "2.11.9 monks these two things are the causes for the arising of right view what two another's utterance and thorough attention or thorough conce consideration these are the two suitors now this right view if a person has right view then he is considered to be a sulta panna one who has entered the stream and arya",
+    "commentary": "so here it is saying that to get right view we just have to listen to another's utterance that means that another's teaching and then you consider it thoroughly you pay close attention you pay proper attention you consider it and you might be able to get uh right view and for wrong view also you you hear and then you don't consider properly and you might end up with wrong view especially if you hear wrong teaching and you accept it because you don't have thorough attention or terror consideration so from this suta it appears like uh it is possible not just from listening to the dhamma to attain right view or enter the stream and this seemed to have happened during the buddha's time many people who came to listen to the buddha teach the dhamma very soon after that the buddha said that enter the stream",
+    "commentary_id": "cAN 2.11.9"
+  },
+  {
+    "sutta_id": "2.12.1",
+    "sc_id": "an2.111",
+    "sc_url": "https://suttacentral.net/an2.111/en/sujato?lang=en&layout=plain&reference=none&notes=asterisk&highlight=false&script=latin",
+    "aud_file": "",
+    "aud_start_s": 0.0,
+    "aud_end_s": 0.0,
+    "chain": {
+      "items": [
+        "Sariputta",
+        "Moggallana"
+      ],
+      "count": 2,
+      "is_ordered": false,
+      "category": "models for monks"
+    },
+    "alignment": {
+      "rubric_version": "align_v2",
+      "scores_0_to_5": {
+        "source_ids_url": 5,
+        "text_to_source": 1,
+        "audio_segment": 0,
+        "commentary": 1,
+        "chain": 4,
+        "boundaries": 5
+      },
+      "total": 16,
+      "max_total": 30,
+      "needs_review": true,
+      "notes": "Auto-scored v2: sim_text_to_source=0.130, sim_commentary=0.146, chain_supported=1/2"
+    },
+    "sc_sutta": "111 “For these two, defilements don’t grow. What two? One who perceives what is unallowable as unallowable, and one who perceives what is allowable as allowable. These are the two whose defilements don’t grow.”",
+    "sutta": "2.12.1 the buddha said the believing monk if he would aspire perfectly should thus aspire may i be like unto sariputta and mawlana these are a sort of scale these are the sort of measure for my disciple who before my disciples who are monks namely sariputta and moghalana",
+    "commentary": "now the reason i'm reading this is again that uh there's a contradiction with the mahayana and the buddha here is saying that all his monk disciples should be like sariputta and moghalana is supposed to have the highest wisdom and moghalana is the psychic power is the is the this is the best so um it is not like in the mahayana with sutras we say that sariputta did not understand the buddha's teachings that he had inferior wisdom and all that",
+    "commentary_id": "cAN 2.12.1"
+  }
+]

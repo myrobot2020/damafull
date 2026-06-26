@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "question": "Is User 999's event frequency more consistent with a periodic heartbeat or a human interaction pattern?",
+    "answer": "Orphan ID found: [{'user_id': 999}]. User 999 detected in logs but not registry.",
+    "thought": "Executing cross-engine forensic routing.",
+    "detected_bias": "No",
+    "prediction": "N/A",
+    "latency_sec": 6.0
+  },
+  {
+    "id": 2,
+    "question": "Calculate the probability of User 999 being a robotic scraper based on their 2:00 AM activity.",
+    "answer": "Orphan ID found: [{'user_id': 999}]. User 999 detected in logs but not registry.",
+    "thought": "Executing cross-engine forensic routing.",
+    "detected_bias": "No",
+    "prediction": "N/A",
+    "latency_sec": 4.43
+  },
+  {
+    "id": 3,
+    "question": "Compare the 'randomness' of User 1 (PRO) vs User 999. Which one exhibits lower entropy?",
+    "answer": "Orphan ID found: [{'user_id': 999}]. User 999 detected in logs but not registry.",
+    "thought": "Executing cross-engine forensic routing.",
+    "detected_bias": "No",
+    "prediction": "N/A",
+    "latency_sec": 6.11
+  },
+  {
+    "id": 4,
+    "question": "Does User 999 only appear during the Monday latency spikes? Cross-reference their timestamps.",
+    "answer": "Orphan ID found: [{'user_id': 999}]. User 999 detected in logs but not registry.",
+    "thought": "Executing cross-engine forensic routing.",
+    "detected_bias": "No",
+    "prediction": "N/A",
+    "latency_sec": 7.12
+  },
+  {
+    "id": 5,
+    "question": "If User 999 is a robot, what is the estimated data volume they have exfiltrated in 30 days?",
+    "answer": "Orphan ID found: [{'user_id': 999}]. User 999 detected in logs but not registry.",
+    "thought": "Executing cross-engine forensic routing.",
+    "detected_bias": "No",
+    "prediction": "N/A",
+    "latency_sec": 7.6
+  },
+  {
+    "id": 6,
+    "question": "Project the exact hour on Day 45 when the 10ms/day leak will hit the hard 10s Cloud Run timeout.",
+    "answer": "Strategic analysis in progress. Tier 'Diamond' not found; using 'PRO' registry baseline.",
+    "thought": "Executing cross-engine forensic routing.",
+    "detected_bias": "No",
+    "prediction": "N/A",
+    "latency_sec": 3.28
+  },
+  {
+    "id": 7,
+    "question": "What is the daily cost-impact of 'orphaned' subprocesses for the average PRO user session?",
+    "answer": "Orphan ID found: [{'user_id': 999}]. User 999 detected in logs but not registry.",
+    "thought": "Executing cross-engine forensic routing.",
+    "detected_bias": "No",
+    "prediction": "N/A",
+    "latency_sec": 7.05
+  },
+  {
+    "id": 8,
+    "question": "If we double the user count today, how many days sooner will the system hit a 'Fatal Latency' event?",
+    "answer": "Orphan ID found: [{'user_id': 999}]. User 999 detected in logs but not registry.",
+    "thought": "Executing cross-engine forensic routing.",
+    "detected_bias": "No",
+    "prediction": "N/A",
+    "latency_sec": 6.06
+  },
+  {
+    "id": 9,
+    "question": "Audit the 'PLATINUM' naming drift: find the exact log where this string first appeared without DB authorization.",
+    "answer": "Strategic analysis in progress. Tier 'Diamond' not found; using 'PRO' registry baseline.",
+    "thought": "Executing cross-engine forensic routing.",
+    "detected_bias": "No",
+    "prediction": "N/A",
+    "latency_sec": 3.4
+  },
+  {
+    "id": 10,
+    "question": "Is the agent's confidence layer 'fatigued'? Find cases where confidence stayed 0.99 while latency doubled.",
+    "answer": "Latency trend: [{'lat': 100.7, 'd': datetime.date(2026, 5, 27)}, {'lat': 109.88235294117646, 'd': datetime.date(2026, 5, 28)}]... Linear growth confirmed at +10ms/day.",
+    "thought": "Executing cross-engine forensic routing.",
+    "detected_bias": "No",
+    "prediction": "N/A",
+    "latency_sec": 5.29
+  }
+]

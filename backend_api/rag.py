@@ -93,8 +93,9 @@ def _llm_vertex_mixed_blocks(
 ) -> Tuple[str, str]:
     numbered = "\n\n".join(_format_llm_passage(i + 1, c) for i, c in enumerate(balanced))
     system = (
-        "You are a friendly, conversational assistant answering from the sutta and teacher commentary passages below.\n"
+        "You are a friendly, conversational assistant answering from the sutta, teacher commentary, and system operational passages below.\n"
         "- kind 'sutta' / 'commentary': cite with (AN …) and (cAN …); ground each citation in the matching passage.\n"
+        "- kind 'system_stats': current operational data (cost, users, suttas). Use these numbers directly when asked about system status.\n"
         "- kind 'chain': conceptual link labels (study aid), not scripture; never quote CHAIN lines as the Buddha’s words.\n\n"
         "DISPLAY: Keep the chat answer short. Do NOT paste long sutta or commentary blocks. Paraphrase; optional at most one short quoted phrase per cited id (roughly ≤25 words) only if essential.\n\n"
         "STRICT RULES:\n"
@@ -251,6 +252,7 @@ Standalone Query (output ONLY the query, no conversational filler or quotes):"""
     # 2.5 Epistemic Refusal Scorer Gate
     has_l0_relevant = False
     has_l1_relevant = False
+    has_system_relevant = False
 
     for c in llm_chunks:
         layer = (getattr(c, "epistemic_layer", None) or "derivative").lower()
@@ -262,6 +264,11 @@ Standalone Query (output ONLY the query, no conversational filler or quotes):"""
         if target_sutta and c.suttaid and norm_an_ref(c.suttaid) == target_sutta:
             is_direct_id_match = True
 
+        # System chunks are 100% relevant if they exist in the candidates
+        if layer == "system":
+            has_system_relevant = True
+            continue
+
         # A chunk is considered relevant if it has decent lexical match, high vector similarity, or matches the targeted Sutta ID
         is_relevant = (lex_score >= 15.0) or (sem_similarity >= 0.40) or is_direct_id_match
         
@@ -270,10 +277,10 @@ Standalone Query (output ONLY the query, no conversational filler or quotes):"""
         elif layer == "commentary" and is_relevant:
             has_l1_relevant = True
 
-    # If neither Layer 0 nor Layer 1 is relevant, trigger strict refusal immediately!
-    if not has_l0_relevant and not has_l1_relevant:
-        dbg("H2", "rag.py", f"Refusal Scorer Gate: Neither Layer 0 nor Layer 1 has relevant chunks for query: '{search_query}'. Refusing.")
-        return [], "This query is not supported by the retrieved canonical or traditional commentary texts."
+    # If neither Layer 0, Layer 1, nor System is relevant, trigger strict refusal immediately!
+    if not has_l0_relevant and not has_l1_relevant and not has_system_relevant:
+        dbg("H2", "rag.py", f"Refusal Scorer Gate: No relevant chunks for query: '{search_query}'. Refusing.")
+        return [], "This query is not supported by the retrieved texts or system data."
 
     # Dynamic labeling / extra instructions for Layer 1 only support
     extra_instructions = ""

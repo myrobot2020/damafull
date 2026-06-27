@@ -4,6 +4,7 @@ from typing import List, Any
 from .chroma import lexical_score_local, get_collection
 from .lexical import retrieve_lexical
 from .lance import retrieve_lance
+from .system import retrieve_system_context
 from ..models import Chunk
 from ..utils.processing import dedupe_chunks, inject_pair_both_ways, vertex_quota_pick
 from ..utils.debug import dbg
@@ -90,6 +91,9 @@ async def retrieve_hybrid(query: str, k: int, book: str = "all", embed_model: An
     # 1. Epistemic Classification BEFORE retrieval
     allowed_layers = classify_query_epistemic_layers(query)
     dbg("H2", "router.py", f"Epistemic Classifier allowed layers for '{query}': {allowed_layers}")
+
+    # 1.5 System Context Fetch
+    candidates.extend(retrieve_system_context(query))
 
     # 2. Vector Search (LanceDB ONLY)
     if embed_model:

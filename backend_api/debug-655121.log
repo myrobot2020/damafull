@@ -1,0 +1,6 @@
+{"sessionId": "655121", "runId": "lang-v2", "hypothesisId": "H1", "location": "retrievers/system.py", "message": "Pipeline DB error: no such table: stage_status", "data": {}, "timestamp": 1782534808147}
+{"sessionId": "655121", "runId": "lang-v2", "hypothesisId": "H1", "location": "retrievers/system.py", "message": "Pipeline DB error: no such table: stage_status", "data": {}, "timestamp": 1782534826792}
+{"sessionId": "655121", "runId": "lang-v2", "hypothesisId": "H1", "location": "retrievers/system.py", "message": "DB NOT FOUND at: C:\\Users\\ADMIN\\Desktop\\damafull\\backend_api\\dama_users.sqlite", "data": {}, "timestamp": 1782534826793}
+{"sessionId": "655121", "runId": "lang-v2", "hypothesisId": "H1", "location": "retrievers/system.py", "message": "DB NOT FOUND at: C:\\Users\\ADMIN\\Desktop\\damafull\\backend_api\\pipeline.sqlite3", "data": {}, "timestamp": 1782534826795}
+{"sessionId": "655121", "runId": "lang-v2", "hypothesisId": "H1", "location": "retrievers/system.py", "message": "Pipeline DB error: no such table: stage_status", "data": {}, "timestamp": 1782534841126}
+{"sessionId": "655121", "runId": "lang-v2", "hypothesisId": "H1", "location": "retrievers/system.py", "message": "Pipeline DB error: no such table: stage_status", "data": {}, "timestamp": 1782534864238}

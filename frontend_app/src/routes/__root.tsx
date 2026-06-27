@@ -1,5 +1,6 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { ShieldCheck } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { ClientBootstrap } from "@/components/ClientBootstrap";
@@ -105,6 +106,17 @@ function RootComponent() {
       <ClientSync />
       <ClientTelemetry />
       <Outlet />
+
+      {/* Dev-only floating Admin link */}
+      {process.env.NODE_ENV === 'development' && (
+        <Link
+          to="/admin-chat"
+          className="fixed bottom-20 right-4 p-2 bg-indigo-600 text-white rounded-full shadow-lg z-50 opacity-20 hover:opacity-100 transition-opacity"
+          title="Platform Governance"
+        >
+          <ShieldCheck className="w-5 h-5" />
+        </Link>
+      )}
     </>
   );
 
